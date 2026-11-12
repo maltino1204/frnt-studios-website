@@ -61,7 +61,7 @@ function a11y(title: string | null | undefined) {
 export function Wordmark({ className, title = BRAND_NAME, master = "micro" }: LabelProps & { master?: "micro" | "display" }) {
   const m = master === "display" ? DISPLAY : MICRO;
   return (
-    <svg viewBox={m.viewBox} {...a11y(title)} className={cn("wordmark block h-[15px] w-auto shrink-0 fill-current lg:h-[18px]", className)}>
+    <svg viewBox={m.viewBox} {...a11y(title)} className={cn("wordmark block h-4 w-auto shrink-0 fill-current lg:h-5", className)}>
       {m.paths.map((d) => (
         <path key={d.slice(0, 12)} d={d} />
       ))}
@@ -95,7 +95,7 @@ export const Symbol = Mark;
 export function ProLockup({ className, title = "SOMA Pro" }: LabelProps) {
   return (
     <span {...a11y(title)} className={cn("inline-flex items-center gap-2.5 text-ink", className)}>
-      <Wordmark title={null} className="h-[15px] lg:h-4" />
+      <Wordmark title={null} className="h-4" />
       <span aria-hidden className="h-4 w-px bg-line-strong" />
       <span aria-hidden className="type-label leading-none font-[560] tracking-[0.01em]">
         Pro

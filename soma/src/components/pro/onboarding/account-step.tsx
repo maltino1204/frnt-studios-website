@@ -39,18 +39,26 @@ export function AccountStep() {
         <Input name="lastName" label="Nachname" autoComplete="family-name" required error={err("lastName")} hint="Bleibt privat. Kundschaft sieht nur dein Initial." />
       </div>
       <Input name="email" type="email" label="E-Mail" autoComplete="email" inputMode="email" required error={err("email")} placeholder="z. B. lena@beispiel.de" />
-      <div className="relative">
-        <Input name="password" type={show ? "text" : "password"} label="Passwort" autoComplete="new-password" required error={err("password")} hint="Mindestens 10 Zeichen." className="[&_input]:pr-12" />
-        <button
-          type="button"
-          onClick={() => setShow((v) => !v)}
-          aria-label={show ? "Passwort verbergen" : "Passwort anzeigen"}
-          aria-pressed={show}
-          className="absolute top-[23px] right-1 inline-flex size-touch items-center justify-center rounded-xs text-ink-muted hover:text-ink"
-        >
-          <Icon icon={show ? EyeOff : Eye} />
-        </button>
-      </div>
+      <Input
+        name="password"
+        type={show ? "text" : "password"}
+        label="Passwort"
+        autoComplete="new-password"
+        required
+        error={err("password")}
+        hint="Mindestens 10 Zeichen."
+        trailing={
+          <button
+            type="button"
+            onClick={() => setShow((v) => !v)}
+            aria-label={show ? "Passwort verbergen" : "Passwort anzeigen"}
+            aria-pressed={show}
+            className="inline-flex size-touch items-center justify-center rounded-xs text-ink-muted transition-colors duration-fast hover:text-ink focus-ring"
+          >
+            <Icon icon={show ? EyeOff : Eye} />
+          </button>
+        }
+      />
       <div className="flex flex-col gap-1 pt-1">
         <Checkbox
           name="acceptTerms"

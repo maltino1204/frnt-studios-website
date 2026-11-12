@@ -160,7 +160,7 @@ export function Status({
     danger: "bg-danger-soft text-danger",
   }[tone];
   return (
-    <span className={cn("inline-flex min-h-6 w-fit max-w-full items-center gap-1.5 rounded-[12px] px-2.5 py-[3px] type-label-s", pill, className)}>
+    <span className={cn("inline-flex min-h-6 w-fit max-w-full items-center gap-1.5 rounded-[12px] px-2.5 py-1 type-label-s", pill, className)}>
       <span aria-hidden className={cn("relative size-1.5 shrink-0 rounded-full", dot)} />
       {children}
     </span>

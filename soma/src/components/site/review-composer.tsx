@@ -67,7 +67,7 @@ export function ReviewComposer({ bookingId, providerName, tags }: { bookingId: s
                   <span
                     // Re-keyed on every new rating so the chosen stars pop in, one after another.
                     key={n <= rating ? `on-${rating}` : "off"}
-                    className={cn("relative inline-flex transition-[scale] duration-spring ease-spring group-hover:scale-110 group-active:scale-90", n <= rating && "animate-pop")}
+                    className={cn("relative inline-flex transition-[scale] duration-fast ease-standard group-active:scale-[0.97]", n <= rating && "animate-pop")}
                     style={n <= rating ? { animationDelay: `${(n - 1) * 45}ms` } : undefined}
                   >
                     <Star

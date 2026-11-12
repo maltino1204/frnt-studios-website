@@ -41,8 +41,8 @@ export function SegmentedControl({
       role="radiogroup"
       aria-label={label}
       className={cn(
-        "relative isolate flex w-full flex-wrap gap-[3px] bg-surface-sunken p-[3px] inset-shadow-sunken",
-        dense ? "min-h-control-s rounded-[18px]" : "min-h-control rounded-[22px]",
+        "relative isolate flex w-full flex-wrap gap-1 bg-surface-sunken p-1 inset-shadow-sunken",
+        dense ? "min-h-control-s rounded-[20px]" : "min-h-control rounded-[24px]",
         className,
       )}
     >

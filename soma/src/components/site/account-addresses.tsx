@@ -170,7 +170,7 @@ export function AddressManager({ addresses }: { addresses: AddressDTO[] }) {
             disabled={full}
             className="group flex min-h-32 w-full flex-col items-center justify-center gap-3 rounded-card border border-dashed border-line-strong bg-surface-raised/50 p-5 text-ink transition-[background-color,border-color,box-shadow] duration-base pressable focus-ring hover:border-ink-muted hover:bg-surface-raised hover:shadow-raised disabled:text-ink-disabled"
           >
-            <span aria-hidden className="inline-flex size-11 items-center justify-center rounded-full bg-ink text-ink-inverse shadow-ink transition-[scale] duration-spring ease-spring group-hover:scale-105 group-disabled:bg-surface-sunken group-disabled:text-ink-disabled group-disabled:shadow-none">
+            <span aria-hidden className="inline-flex size-11 items-center justify-center rounded-full bg-ink text-ink-inverse shadow-ink group-disabled:bg-surface-sunken group-disabled:text-ink-disabled group-disabled:shadow-none">
               <Icon icon={Plus} size={20} />
             </span>
             <span className="type-label">Adresse hinzufügen</span>

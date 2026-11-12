@@ -113,7 +113,7 @@ export function SegmentedLinks({
     <div role="group" aria-label={label} className={cn("flex min-w-0 items-center gap-3", className)}>
       {showLabel ? <span className="hidden shrink-0 type-label-s text-ink-muted md:inline">{label}</span> : null}
       <div className="-mx-(--space-gutter) min-w-0 overflow-x-auto px-(--space-gutter) py-1 scrollbar-none md:mx-0 md:px-0">
-        <ul className="inline-flex h-control-s items-stretch rounded-full bg-surface-sunken p-[3px] inset-shadow-sunken">
+        <ul className="inline-flex h-control-s items-stretch rounded-full bg-surface-sunken p-1 inset-shadow-sunken">
           {items.map((it, i) => (
             <li key={i} className="flex">
               <Link

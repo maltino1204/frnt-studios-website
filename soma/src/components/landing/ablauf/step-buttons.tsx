@@ -30,7 +30,7 @@ export function StepButtons({ rowId, steps }: { rowId: string; steps: Array<{ id
   }, [rowId, steps]);
 
   return (
-    <div className="lp-walk-buttons relative isolate inline-flex w-full max-w-[30rem] rounded-full bg-surface-raised/70 p-[3px] shadow-[inset_0_0_0_1px_var(--color-line-emphasis)] md:w-auto">
+    <div className="lp-walk-buttons relative isolate inline-flex w-full max-w-[30rem] rounded-full bg-surface-raised/70 p-1 shadow-[inset_0_0_0_1px_var(--color-line-emphasis)] md:w-auto">
       {steps.map((s, i) => (
         <a
           key={s.id}

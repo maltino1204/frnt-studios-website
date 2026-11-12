@@ -817,7 +817,7 @@ export function CheckoutForm(props: CheckoutFormProps) {
         </StepCard>
       </div>
 
-      {/* Summary: in the flow on phones, a sticky premium card on desktop. */}
+      {/* Summary: in the flow on phones; on desktop a sticky card that keeps the price and the pay button in view. */}
       <aside aria-label="Zusammenfassung" className="mt-4 min-w-0 md:mt-5 lg:col-span-5 lg:mt-0">
         <div className="lg:sticky lg:top-[calc(var(--header-height)+0.75rem)]">
           <section id="preis" aria-labelledby="preis-titel" className="relative isolate flex scroll-mt-24 flex-col gap-5 overflow-clip rounded-card bg-surface-raised p-5 shadow-float md:p-7">

@@ -75,7 +75,7 @@ export async function SiteFooter({ tagline = true, note }: { tagline?: boolean; 
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-6">
           <div className="flex flex-col gap-5 lg:col-span-4">
             <Link href="/" prefetch={false} aria-label={`${BRAND_NAME}, zur Startseite`} className="-mx-2 inline-flex min-h-touch items-center self-start rounded-control px-2 focus-ring">
-              <Wordmark title={null} className="h-[18px] lg:h-5" />
+              <Wordmark title={null} className="h-5" />
             </Link>
             {tagline ? (
               <p lang="en" className="max-w-[16ch] type-accent text-[1.75rem] leading-[1.1] text-ink lg:text-[2rem]">

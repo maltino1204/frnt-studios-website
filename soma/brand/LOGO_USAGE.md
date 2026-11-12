@@ -207,7 +207,7 @@ Nothing enters the clear space: no text, edges, UI or busy image detail. Edges o
 | Tagline lockup | 200 px wide | 40 mm wide |
 | Stacked lockup | 64 px wide | 18 mm wide |
 
-Header sizes in the product: the micro master at **15 px tall on mobile and 18 px from `lg`**. The header never uses the display master.
+Header sizes in the product: the micro master at **16 px tall on mobile and 20 px from `lg`** (on the 4 px grid since v1.3, unslop pass 2026-11-12; was 15 / 18 px). The site footer sets it at 20 px. The header never uses the display master.
 
 ---
 

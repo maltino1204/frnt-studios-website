@@ -22,7 +22,7 @@ export function SomaChapter() {
         <div aria-hidden data-arch="mask" data-arch-mask="seal" className="lp-seal-mask" />
         <div className="lp-seal-content">
           <h2 id={titleId("soma")} tabIndex={-1} className="flex flex-col items-center text-center text-ink outline-none">
-            <ClosingLockup className="w-[183px] md:w-[240px] lg:w-[285px]" />
+            <ClosingLockup className="w-[184px] md:w-[240px] lg:w-[288px]" />
             <span aria-hidden data-seal-part="rule" className="mt-6 block h-px w-10 bg-current" />
             <span data-seal-part="tagline" data-reveal="clause" className="mt-6 block type-display-l type-accent">
               <TaglineLines reveal />

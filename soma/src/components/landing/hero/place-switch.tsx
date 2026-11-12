@@ -73,7 +73,7 @@ export function PlaceSwitch({ className }: { className?: string }) {
               )}
             >
               {p.label}
-              <ArchMark data-place-mark={selected ? "on" : "off"} className={cn("absolute bottom-[3px] left-[calc(50%-7px)] text-ink", !selected && "invisible")} />
+              <ArchMark data-place-mark={selected ? "on" : "off"} className={cn("absolute bottom-1 left-[calc(50%-7px)] text-ink", !selected && "invisible")} />
             </button>
           </Fragment>
         );

@@ -87,7 +87,7 @@ export function DateStrip({
               {isToday ? (
                 <span
                   aria-hidden
-                  className={cn("absolute bottom-2 h-[7px] w-3.5 border-[1.5px] border-b-0 border-current [border-radius:50%_50%_0_0/100%_100%_0_0]", isSel ? "text-ink-inverse" : "text-ink")}
+                  className={cn("absolute bottom-2 h-2 w-3.5 border-[1.5px] border-b-0 border-current [border-radius:50%_50%_0_0/100%_100%_0_0]", isSel ? "text-ink-inverse" : "text-ink")}
                 />
               ) : null}
               <span className={cn("type-caption", isSel ? "text-ink-inverse" : d.available ? "text-ink-muted" : "")}>
