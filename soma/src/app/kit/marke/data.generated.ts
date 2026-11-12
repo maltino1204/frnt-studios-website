@@ -1060,10 +1060,10 @@ export const BRAND = {
    "max": 12,
    "size": "0.75rem",
    "lineHeight": 1.2,
-   "tracking": 0.12,
-   "weight": 600,
+   "tracking": 0.01,
+   "weight": 500,
    "family": "sans",
-   "note": "Overline, uppercase, max. three words (= overline)"
+   "note": "Overline in sentence case, max. three words (= overline)"
   },
   "button": {
    "min": 15,

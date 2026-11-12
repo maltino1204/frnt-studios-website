@@ -177,9 +177,8 @@
 .mk-eyebrow {
   font-size: 12px;
   line-height: 1.2;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   color: var(--muted);
   margin: 0 0 14px;
 }
@@ -620,9 +619,8 @@
 }
 .mk-place {
   font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
   margin-top: 10px;
@@ -713,9 +711,8 @@
 }
 .mk-demoTitle {
   font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   color: var(--muted);
   margin: 0 0 16px;
 }

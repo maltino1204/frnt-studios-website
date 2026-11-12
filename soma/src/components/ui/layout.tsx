@@ -28,7 +28,7 @@ export function Section({ className, night, ...props }: ComponentProps<"section"
   );
 }
 
-/** Eyebrow (brand § 4.3): 12 px caps, +0.12em, umber-deep, at most three words. It stands alone (no rule). */
+/** Eyebrow (brand § 4.3): 12 px, sentence case, 500, +0.01em, umber-deep, at most three words. It stands alone (no rule). */
 export function Overline({ children, className, as: As = "p" }: { children: ReactNode; className?: string; as?: "p" | "span" | "h2" | "h3" }) {
   return <As className={cn("flex items-center gap-2.5 type-eyebrow text-ink-muted", className)}>{children}</As>;
 }

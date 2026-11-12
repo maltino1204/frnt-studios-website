@@ -723,7 +723,6 @@ export default function MarkePage() {
                     lineHeight: t.lineHeight,
                     letterSpacing: `${t.tracking}em`,
                     fontWeight: t.weight,
-                    textTransform: k === "eyebrow" ? "uppercase" : undefined,
                     fontVariantNumeric: k === "numeric" ? "tabular-nums lining-nums" : undefined,
                   }}
                 >
@@ -739,6 +738,9 @@ export default function MarkePage() {
             );
           })}
         </div>
+        <p className={s.caption} style={{ marginTop: 16 }}>
+          Eyebrow, Overline und Ortszeile stehen in normaler Schreibung: 12{NB}px, 500, +0,01{NB}em, keine Versalien (v1.3, Kundenentscheidung 2026-11-12)
+        </p>
       </Section>
 
       {/* ------------------------------------------------------------- MOTIF */}

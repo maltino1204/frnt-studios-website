@@ -68,7 +68,7 @@ export function DateTile({ date, today = false, size = "m", className }: { date:
         className,
       )}
     >
-      <span className={cn("text-[12px] leading-none font-[560] tracking-[0.02em] uppercase", today ? "text-ink-inverse/70" : "text-ink-muted")}>{p.weekday}</span>
+      <span className={cn("text-[12px] leading-none font-[560]", today ? "text-ink-inverse/70" : "text-ink-muted")}>{p.weekday}</span>
       <span className={cn("leading-none font-[620] tracking-[-0.03em]", size === "s" ? "text-[18px]" : "text-[20px]")}>{p.day}</span>
       {size === "m" ? <span className={cn("text-[12px] leading-none font-[520]", today ? "text-ink-inverse/70" : "text-ink-muted")}>{p.month}</span> : null}
       {today ? <span className="absolute inset-x-3 bottom-1 h-0.5 rounded-full bg-ink" /> : null}

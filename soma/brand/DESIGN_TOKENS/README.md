@@ -128,6 +128,8 @@ The single source is `brand/tools/tokens-source.mjs`. Regenerate with `node bran
 
 The fluid range is now 360 → 1440 px (was 360 → 1280). **New utilities:** `type-h1` … `type-h6`, `type-lead`, `type-button`, `type-control`, `type-small`, `type-eyebrow`, `type-numeric` and `type-place` (the Ortszeile).
 
+**v1.3 (2026-11-12, unslop pass, client decision):** `--text-overline` is now 12 px, **500, +0.01em, sentence case**. `type-eyebrow`, `type-overline` and `type-place` no longer set `text-transform: uppercase`; `type-place` drops from 600 / +0.1em to 500 / +0.01em. Small text never gets wide tracking. Source: `brand/tools/tokens-source.mjs` + `build-tokens.mjs`; `src/styles/tokens.css` is a byte copy of `tokens.css`.
+
 ### 2.3 Shape, depth, motion
 
 | Token | v2 | v3 |

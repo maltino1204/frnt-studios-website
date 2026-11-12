@@ -307,7 +307,7 @@ ${tones}
   --font-weight-strong: 600;
 
   /* Typography: fluid scale 360 -> 1440 px (v2 names kept; new names added) */
-${typeBlock("display-xl", "display-xl", "44 -> 104, Newsreader")}${typeBlock("display-l", "display-l", "38 -> 80")}${typeBlock("display-m", "display-m", "32 -> 60")}${typeBlock("display-s", "display-s", "28 -> 44")}${typeBlock("h1", "h1", "32 -> 52, Newsreader")}${typeBlock("h2", "h2", "26 -> 38, Newsreader")}${typeBlock("heading-l", "h3", "= h3, 20 -> 24, Instrument Sans")}${typeBlock("heading-m", "h4", "= h4, 17 -> 19")}${typeBlock("heading-s", "h5", "= h5, 15 -> 16")}${typeBlock("h6", "h6", "13 -> 14")}${typeBlock("lead", "lead", "18 -> 21")}${typeBlock("body-l", "body-l", "17 -> 18")}${typeBlock("body", "body", "16")}${typeBlock("body-s", "body-s", "14")}${typeBlock("button", "button", "15 -> 16")}${typeBlock("label", "label", "14 -> 15")}${typeBlock("label-s", "label-s", "13")}${typeBlock("control", "control", "16, no iOS zoom")}${typeBlock("caption", "small", "12, never smaller")}${typeBlock("overline", "eyebrow", "12, uppercase")}${typeBlock("stat", "numeric", "28 -> 40, tabular")}
+${typeBlock("display-xl", "display-xl", "44 -> 104, Newsreader")}${typeBlock("display-l", "display-l", "38 -> 80")}${typeBlock("display-m", "display-m", "32 -> 60")}${typeBlock("display-s", "display-s", "28 -> 44")}${typeBlock("h1", "h1", "32 -> 52, Newsreader")}${typeBlock("h2", "h2", "26 -> 38, Newsreader")}${typeBlock("heading-l", "h3", "= h3, 20 -> 24, Instrument Sans")}${typeBlock("heading-m", "h4", "= h4, 17 -> 19")}${typeBlock("heading-s", "h5", "= h5, 15 -> 16")}${typeBlock("h6", "h6", "13 -> 14")}${typeBlock("lead", "lead", "18 -> 21")}${typeBlock("body-l", "body-l", "17 -> 18")}${typeBlock("body", "body", "16")}${typeBlock("body-s", "body-s", "14")}${typeBlock("button", "button", "15 -> 16")}${typeBlock("label", "label", "14 -> 15")}${typeBlock("label-s", "label-s", "13")}${typeBlock("control", "control", "16, no iOS zoom")}${typeBlock("caption", "small", "12, never smaller")}${typeBlock("overline", "eyebrow", "12, sentence case")}${typeBlock("stat", "numeric", "28 -> 40, tabular")}
   /* Shape: calmer than v2; pills stay for buttons, chips, badges, avatars */
   --radius: ${r.control / 16}rem;
   --radius-xs: ${r.control / 16}rem;        /* legacy v1 name */
@@ -493,13 +493,13 @@ ${["button", "label", "label-s", "control"].map((n) => `@utility type-${n} {
   letter-spacing: var(--text-caption--letter-spacing);
   font-weight: var(--text-caption--font-weight);
 }
+/* Overline / eyebrow: sentence case, quiet tracking (v1.3, unslop pass 2026-11-12: no uppercase tracked labels) */
 @utility type-overline {
   font-family: var(--font-sans);
   font-size: var(--text-overline);
   line-height: var(--text-overline--line-height);
   letter-spacing: var(--text-overline--letter-spacing);
   font-weight: var(--text-overline--font-weight);
-  text-transform: uppercase;
 }
 @utility type-eyebrow {
   font-family: var(--font-sans);
@@ -507,7 +507,6 @@ ${["button", "label", "label-s", "control"].map((n) => `@utility type-${n} {
   line-height: var(--text-overline--line-height);
   letter-spacing: var(--text-overline--letter-spacing);
   font-weight: var(--text-overline--font-weight);
-  text-transform: uppercase;
 }
 /* Numeric display: sans, tabular lining figures (prices, KPIs, the Start-Code) */
 @utility type-stat {
@@ -534,14 +533,13 @@ ${["button", "label", "label-s", "control"].map((n) => `@utility type-${n} {
   letter-spacing: -0.01em;
   font-synthesis: none;
 }
-/* The place line (Ortszeile): Ort · Stadtteil · Uhrzeit */
+/* The place line (Ortszeile): Ort · Stadtteil · Uhrzeit, sentence case (v1.3) */
 @utility type-place {
   font-family: var(--font-sans);
   font-size: var(--text-overline);
   line-height: 1.3;
-  letter-spacing: 0.1em;
-  font-weight: 600;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 @utility num {

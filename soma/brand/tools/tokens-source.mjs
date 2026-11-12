@@ -147,7 +147,7 @@ export const type = {
   body: [16, 16, 1.55, -0.002, 400, "sans", "Default"],
   "body-s": [14, 14, 1.5, 0.0, 400, "sans", "Secondary info, tables"],
   small: [12, 12, 1.4, 0.01, 450, "sans", "Captions, timestamps (= caption); never below 12 px"],
-  eyebrow: [12, 12, 1.2, 0.12, 600, "sans", "Overline, uppercase, max. three words (= overline)"],
+  eyebrow: [12, 12, 1.2, 0.01, 500, "sans", "Overline in sentence case, max. three words (= overline)"],
   button: [15, 16, 1.2, -0.004, 560, "sans", "Buttons"],
   label: [14, 15, 1.2, -0.002, 540, "sans", "Tabs, slots, chips (= label)"],
   "label-s": [13, 13, 1.2, 0.0, 540, "sans", "Field labels, pills, table headers"],
