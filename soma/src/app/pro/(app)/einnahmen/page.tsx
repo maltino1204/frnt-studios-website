@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CalendarRange, Hourglass, Landmark, Wallet } from "lucide-react";
+import { ArrowRight, Landmark } from "lucide-react";
 import {
   PAYOUT_STATE_LABEL,
   PAYOUT_STATE_TONE,
@@ -97,10 +97,6 @@ export default async function ProEarningsPage({ searchParams }: PageProps<"/pro/
   const monthSoFar = sumBetween(monthStart, now + 1);
   const prevSoFar = sumBetween(prevStart, Math.min(monthStart, prevStart + (now - monthStart)));
   const monthDelta = prevSoFar > 0 ? Math.round(((monthSoFar - prevSoFar) / prevSoFar) * 1000) / 10 : null;
-  const paidSeries = [...payouts]
-    .filter((p) => p.status === "paid")
-    .sort((a, b) => Date.parse(a.paidAt ?? a.createdAt) - Date.parse(b.paidAt ?? b.createdAt))
-    .reduce<number[]>((acc, p) => [...acc, (acc.at(-1) ?? 0) + p.amountCents], [0]);
 
   const rates = terms.commission;
   const tierRate: Record<CommissionTier, number | null> = {
@@ -125,18 +121,15 @@ export default async function ProEarningsPage({ searchParams }: PageProps<"/pro/
       ) : null}
 
       <StatGrid>
-        <StatTile label="Verfügbar" icon={<Icon icon={Wallet} size={16} />} value={<MoneyCount cents={totals.availableCents} />} hint="geht mit der nächsten Auszahlung raus" />
-        <StatTile label="Ausstehend" icon={<Icon icon={Hourglass} size={16} />} value={<MoneyCount cents={totals.pendingCents} />} hint={`frei nach ${terms.payoutHoldHours} Std.`} />
-        <StatTile label="Ausgezahlt" icon={<Icon icon={Landmark} size={16} />} value={<MoneyCount cents={totals.paidOutCents} />} hint="insgesamt" spark={paidSeries.length > 2 ? paidSeries : undefined} sparkLabel="Summe der Auszahlungen bisher" />
+        <StatTile label="Verfügbar" value={<MoneyCount cents={totals.availableCents} />} hint="geht mit der nächsten Auszahlung raus" />
+        <StatTile label="Ausstehend" value={<MoneyCount cents={totals.pendingCents} />} hint={`frei nach ${terms.payoutHoldHours} Std.`} />
+        <StatTile label="Ausgezahlt" value={<MoneyCount cents={totals.paidOutCents} />} hint="insgesamt" />
         <StatTile
           label="Diesen Monat"
-          icon={<Icon icon={CalendarRange} size={16} />}
           value={<MoneyCount cents={monthSoFar} />}
           delta={monthDelta}
           deltaLabel="ggü. Vormonat"
           hint={`${formatPrice(totals.yearCents)} in diesem Jahr`}
-          spark={six.map((m) => m.value)}
-          sparkLabel="Je Monat · letzte 6 Monate"
         />
       </StatGrid>
 

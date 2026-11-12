@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowDownLeft, ArrowUpRight, CircleCheck, UsersRound, Wallet } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight, Wallet } from "lucide-react";
 import { requireRole } from "@/server/auth/guards";
 import { getCreditSummary, getReferralInfo } from "@/server/services/account";
 import { EmptyState } from "@/components/ui/feedback";
@@ -56,11 +56,10 @@ export default async function GuthabenPage() {
       </section>
 
       <StatGrid className="lg:grid-cols-3!">
-        <StatTile label="Eingeladen" icon={<Icon icon={UsersRound} size={16} />} value={<FormattedNumber value={referral.invitedCount} />} hint="Mit deinem Link registriert" />
-        <StatTile label="Gebucht" icon={<Icon icon={CircleCheck} size={16} />} value={<FormattedNumber value={referral.rewardedCount} />} hint="Erste Buchung abgeschlossen" />
+        <StatTile label="Eingeladen" value={<FormattedNumber value={referral.invitedCount} />} hint="Mit deinem Link registriert" />
+        <StatTile label="Gebucht" value={<FormattedNumber value={referral.rewardedCount} />} hint="Erste Buchung abgeschlossen" />
         <StatTile
           label="Verdient"
-          icon={<Icon icon={Wallet} size={16} />}
           value={<FormattedNumber value={referral.earnedCents / 100} format={referral.earnedCents % 100 ? EURO : { maximumFractionDigits: 0 }} suffix={" €"} />}
           hint="Als Guthaben gutgeschrieben"
           className="col-span-2 lg:col-span-1"

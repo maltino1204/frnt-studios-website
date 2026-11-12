@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { ArrowRight, CalendarCheck2, CheckCircle2, Star, Wallet } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { AgendaTimeline, RequestPanel } from "@/components/pro/bookings";
 import { InviteCard } from "@/components/pro/invite-card";
 import { formatPercent, PROVIDER_STATUS_LABEL } from "@/components/pro/labels";
 import { AsideLink, ProPage, ProSection } from "@/components/pro/page";
-import { MoneyCount, RatingBars, weekKeyOf, weeklySeries } from "@/components/pro/stats";
-import { addDaysKey, berlinDateKey, berlinToIso } from "@/components/pro/time";
+import { MoneyCount, weekKeyOf } from "@/components/pro/stats";
+import { addDaysKey, berlinToIso } from "@/components/pro/time";
 import { ProgressRing } from "@/components/pro/ui";
 import { FormattedNumber } from "@/components/ui/number";
 import { ButtonLink } from "@/components/ui/button";
@@ -18,7 +18,7 @@ import { routes } from "@/lib/routes";
 import { requireRole } from "@/server/auth/guards";
 import type { OnboardingStepDTO } from "@/server/dto";
 import { listProviderBookings } from "@/server/services/bookings";
-import { getEarnings, getProCalendar, getProDashboard, getProSettings, listMyReviews } from "@/server/services/pro";
+import { getEarnings, getProDashboard, getProSettings } from "@/server/services/pro";
 import { getProviderTerms } from "@/server/services/pro-ext";
 
 export const metadata = { title: "Heute" };
@@ -34,15 +34,12 @@ const STEP_HREF: Record<OnboardingStepDTO["key"], string> = {
 
 export default async function ProTodayPage() {
   const session = await requireRole("provider", "/pro");
-  const today = berlinDateKey();
-  const [dash, upcoming, settings, terms, earnings, week, reviews] = await Promise.all([
+  const [dash, upcoming, settings, terms, earnings] = await Promise.all([
     getProDashboard(session),
     listProviderBookings(session, "upcoming", 1, 6),
     getProSettings(session),
     getProviderTerms(),
     getEarnings(session, { limit: 200 }),
-    getProCalendar(session, today, 7),
-    listMyReviews(session, 1),
   ]);
   const now = Date.now();
   const todayIds = new Set(dash.today.map((b) => b.id));
@@ -54,10 +51,8 @@ export default async function ProTodayPage() {
   const openSteps = steps.filter((s) => !s.done);
   const approved = dash.status === "approved";
 
-  // KPI series from real data: weekly payouts and completed appointments (8 weeks), confirmed per day (next 7 days).
+  // The week's change from real data: payouts this week so far against the same span of last week.
   const completedItems = earnings.items.filter((i) => i.completedAt);
-  const payoutWeeks = weeklySeries(completedItems, 8, (i) => i.payoutCents, now);
-  const countWeeks = weeklySeries(completedItems.filter((i) => i.status === "completed"), 8, () => 1, now);
   const thisMonday = weekKeyOf(now);
   const prevStart = Date.parse(berlinToIso(addDaysKey(thisMonday, -7), "00:00"));
   const prevSoFar = completedItems
@@ -67,10 +62,6 @@ export default async function ProTodayPage() {
     })
     .reduce((a, i) => a + i.payoutCents, 0);
   const weekDelta = prevSoFar > 0 ? Math.round(((dash.weekEarningsCents - prevSoFar) / prevSoFar) * 1000) / 10 : null;
-  const perDay = Array.from({ length: 7 }, (_, d) => {
-    const key = addDaysKey(today, d);
-    return week.bookings.filter((b) => (b.status === "confirmed" || b.status === "in_progress") && berlinDateKey(b.startsAt) === key).length;
-  });
   const showRating = dash.ratingAvg != null && dash.ratingCount >= 3;
 
   const summary = [
@@ -131,39 +122,19 @@ export default async function ProTodayPage() {
           <StatGrid>
             <StatTile
               label="Verdient"
-              icon={<Icon icon={Wallet} size={16} />}
               value={<MoneyCount cents={dash.weekEarningsCents} />}
               delta={weekDelta}
               deltaLabel="ggü. Vorwoche"
               hint="abgeschlossene Termine"
               deltaTone="neutral"
-              spark={payoutWeeks}
-              sparkLabel="Verlauf · letzte 8 Wochen"
             />
-            <StatTile
-              label="Bevorstehend"
-              icon={<Icon icon={CalendarCheck2} size={16} />}
-              value={<FormattedNumber value={dash.upcomingCount} />}
-              hint="bestätigte Termine"
-              spark={perDay}
-              sparkLabel="Termine je Tag · nächste 7 Tage"
-            />
+            <StatTile label="Bevorstehend" value={<FormattedNumber value={dash.upcomingCount} />} hint="bestätigte Termine" />
             <StatTile
               label="Bewertung"
-              icon={<Icon icon={Star} size={16} />}
               value={showRating ? <FormattedNumber value={dash.ratingAvg!} format={{ minimumFractionDigits: 1, maximumFractionDigits: 1 }} /> : "—"}
               hint={showRating ? plural(dash.ratingCount, "Bewertung", "Bewertungen") : "ab drei Bewertungen sichtbar"}
-              sparkline={reviews.ratingCount > 0 ? <RatingBars distribution={reviews.distribution} /> : undefined}
-              sparkLabel={reviews.ratingCount > 0 ? "Verteilung · 1 bis 5 Sterne" : undefined}
             />
-            <StatTile
-              label="Abgeschlossen"
-              icon={<Icon icon={CheckCircle2} size={16} />}
-              value={<FormattedNumber value={dash.completedCount} />}
-              hint="seit Start"
-              spark={countWeeks}
-              sparkLabel="Je Woche · letzte 8 Wochen"
-            />
+            <StatTile label="Abgeschlossen" value={<FormattedNumber value={dash.completedCount} />} hint="seit Start" />
           </StatGrid>
         </section>
       </div>
