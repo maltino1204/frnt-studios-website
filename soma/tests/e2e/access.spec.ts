@@ -144,7 +144,7 @@ test.describe("IDOR on booking pages", () => {
 
     const other = await asUser(browser, testInfo, USERS.otherProvider);
     await other.page.goto(`/pro/termine/${id}`);
-    await expect(other.page.getByRole("heading", { name: "Termin nicht gefunden." })).toBeVisible();
+    await expect(other.page.getByRole("heading", { name: "Termin nicht gefunden" })).toBeVisible();
     await expect(other.page.getByRole("button", { name: /Annehmen|Termin starten|Termin abschließen/ })).toHaveCount(0);
     await other.context.close();
   });
