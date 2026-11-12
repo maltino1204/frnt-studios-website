@@ -20,11 +20,6 @@ import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = { title: "Übersicht" };
 
-function greeting(now = new Date()): string {
-  const h = Number(new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", hour12: false }).format(now));
-  return h < 11 ? "Guten Morgen" : h < 18 ? "Guten Tag" : "Guten Abend";
-}
-
 const SECTION_ICONS: Record<string, LucideIcon> = {
   [routes.account.bookings()]: CalendarDays,
   [routes.account.favorites()]: Heart,
@@ -55,8 +50,8 @@ export default async function KontoPage() {
       <header className="flex items-center gap-4">
         <Avatar name={name} size={48} />
         <div className="flex min-w-0 flex-col gap-1">
-          <h1 className="type-display-s">{`${greeting()}${session.firstName ? `, ${session.firstName}` : ""}.`}</h1>
-          <p className="truncate type-body-s text-ink-muted">{session.email}</p>
+          <h1 className="type-display-s">Dein Konto</h1>
+          <p className="truncate type-body-s text-ink-muted">{session.firstName ? `${session.firstName} · ${session.email}` : session.email}</p>
         </div>
       </header>
 

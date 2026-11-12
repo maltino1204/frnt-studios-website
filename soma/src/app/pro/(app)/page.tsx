@@ -2,10 +2,10 @@ import Link from "next/link";
 import { ArrowRight, CalendarCheck2, CheckCircle2, Star, Wallet } from "lucide-react";
 import { AgendaTimeline, RequestPanel } from "@/components/pro/bookings";
 import { InviteCard } from "@/components/pro/invite-card";
-import { firstNameOf, formatPercent, PROVIDER_STATUS_LABEL } from "@/components/pro/labels";
+import { formatPercent, PROVIDER_STATUS_LABEL } from "@/components/pro/labels";
 import { AsideLink, ProPage, ProSection } from "@/components/pro/page";
 import { MoneyCount, RatingBars, weekKeyOf, weeklySeries } from "@/components/pro/stats";
-import { addDaysKey, berlinDateKey, berlinToIso, greetingFor } from "@/components/pro/time";
+import { addDaysKey, berlinDateKey, berlinToIso } from "@/components/pro/time";
 import { ProgressRing } from "@/components/pro/ui";
 import { FormattedNumber } from "@/components/ui/number";
 import { ButtonLink } from "@/components/ui/button";
@@ -45,7 +45,6 @@ export default async function ProTodayPage() {
     listMyReviews(session, 1),
   ]);
   const now = Date.now();
-  const first = firstNameOf(dash.displayName) || session.firstName || "";
   const todayIds = new Set(dash.today.map((b) => b.id));
   const next = upcoming.items.filter((b) => !todayIds.has(b.id)).slice(0, 3);
   const agenda = dash.today.filter((b) => b.status !== "requested");
@@ -90,10 +89,7 @@ export default async function ProTodayPage() {
           <p className="flex items-center gap-2.5 type-overline text-ink-muted" suppressHydrationWarning>
             {formatDay(new Date())}
           </p>
-          <h1 className="type-display-s" suppressHydrationWarning>
-            {greetingFor()}
-            {first ? `, ${first}.` : "."}
-          </h1>
+          <h1 className="type-display-s">Heute</h1>
           <p className="type-body text-ink-muted">
             {summary.map((s, i) => (
               <span key={s}>
@@ -193,7 +189,7 @@ export default async function ProTodayPage() {
             </ProSection>
           ) : null}
 
-          <ProSection id="heute" title="Heute" aside={<AsideLink href={routes.pro.calendar()}>Kalender</AsideLink>}>
+          <ProSection id="heute" title="Termine heute" aside={<AsideLink href={routes.pro.calendar()}>Kalender</AsideLink>}>
             {agenda.length ? (
               <AgendaTimeline bookings={agenda} now={now} label="Termine heute" />
             ) : (

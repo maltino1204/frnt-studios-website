@@ -60,15 +60,6 @@ export function berlinTime(iso: string | Date): string {
 
 export { berlinDateKey };
 
-/** "Guten Morgen" / "Guten Tag" / "Guten Abend" by Berlin time. */
-export function greetingFor(d: Date = new Date()): string {
-  const h = berlinHour(d);
-  if (h < 5) return "Guten Abend";
-  if (h < 11) return "Guten Morgen";
-  if (h < 18) return "Guten Tag";
-  return "Guten Abend";
-}
-
 /** Time options in steps for selects: ["06:00", "06:30", …]. */
 export function timeOptions(stepMinutes = 30, from = 0, to = 24 * 60): string[] {
   const out: string[] = [];
