@@ -210,7 +210,7 @@ export function SubmitForReview({ canSubmit, openSteps, vatMode: initialVatMode 
         checked={confirmed}
         onChange={(e) => setConfirmed(e.target.checked)}
         error={checkError}
-        label="Ich bestätige, dass meine Angaben stimmen und ich die Behandlungen selbstständig mit eigenem Gewerbe anbiete."
+        label="Ich bestätige, dass meine Angaben stimmen und ich die Behandlungen selbstständig mit eigenem Gewerbe anbiete"
         description={
           <>
             Es gelten die <Link href="/agb-profis" className="text-ink underline decoration-line-strong decoration-1 underline-offset-[0.2em] hover:text-link-hover hover:decoration-current">AGB für Profis</Link> und der SOMA-Verhaltenskodex.

@@ -62,7 +62,7 @@ export function RegisterForm({ next, referralCode, inviteCode }: { next?: string
               <Link href={routes.privacy()} target="_blank" className="text-ink underline decoration-line-strong underline-offset-[0.2em] hover:text-link-hover hover:decoration-current hyphens-none">
                 Datenschutzerklärung
               </Link>{" "}
-              gelesen.
+              gelesen
             </>
           }
         />
@@ -70,7 +70,7 @@ export function RegisterForm({ next, referralCode, inviteCode }: { next?: string
           name="marketingOptIn"
           checked={v.marketing}
           onChange={(e) => setV({ ...v, marketing: e.target.checked })}
-          label="Ich möchte gelegentlich Neuigkeiten und Angebote von SOMA erhalten."
+          label="Ich möchte gelegentlich Neuigkeiten und Angebote von SOMA erhalten"
           description="Optional, per Newsletter. Jederzeit abbestellbar."
         />
       </div>

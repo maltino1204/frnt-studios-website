@@ -52,7 +52,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
         </div>
 
         {list.items.length === 0 ? (
-          <EmptyState seed="nutzer-leer" title="Keine Konten gefunden.">
+          <EmptyState seed="nutzer-leer" title="Keine Konten gefunden">
             {q ? `Niemand passt zu „${q}“.` : "Für diese Filter gibt es keine Konten."}
           </EmptyState>
         ) : (

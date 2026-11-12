@@ -50,7 +50,7 @@ export default async function RegionsPage({ searchParams }: { searchParams: Prom
       <div className="flex flex-col gap-10 lg:gap-12">
         <AdminSection id="gaps" title="Angebotslücken" count={gaps.length || undefined} description={`Kategorien mit Nachfrage, aber weniger als ${minProviders} Profis in der Stadt (unter dieser Schwelle sind SEO-Seiten nicht indexierbar).`}>
           {gaps.length === 0 ? (
-            <SectionEmpty seed="regionen-luecken" title="Keine Lücken.">
+            <SectionEmpty seed="regionen-luecken" title="Keine Lücken">
               Jede nachgefragte Kategorie hat mindestens {minProviders} Profis.
             </SectionEmpty>
           ) : (
@@ -82,7 +82,7 @@ export default async function RegionsPage({ searchParams }: { searchParams: Prom
               ))}
             </ul>
           )}
-          {gaps.length > 9 ? <p className="type-caption text-ink-muted">Weitere {gaps.length - 9} Lücken in der Matrix unten.</p> : null}
+          {gaps.length > 9 ? <p className="type-caption text-ink-muted">Weitere {gaps.length - 9} Lücken in der Matrix unten</p> : null}
         </AdminSection>
 
         <AdminSection id="cities" title="Städte" description={`Live-Schwelle je Stadt (Annahme): mindestens ${GATE.providers} aktive Profis und ${GATE.hours} offene Termin-Stunden in den nächsten 7 Tagen.`}>
@@ -177,7 +177,7 @@ export default async function RegionsPage({ searchParams }: { searchParams: Prom
           actions={regions.length > 15 ? <MutedLink href={hrefWith(routes.admin.regions(), { tage: String(days) }, { plz: showAll ? undefined : "alle" })}>{showAll ? "Top 15" : `Alle ${regions.length} anzeigen`}</MutedLink> : null}
         >
           {regions.length === 0 ? (
-            <SectionEmpty seed="regionen-plz" title="Noch keine Daten." />
+            <SectionEmpty seed="regionen-plz" title="Noch keine Daten" />
           ) : (
             <AdminTable label="PLZ-Regionen">
               <thead>

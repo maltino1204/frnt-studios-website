@@ -170,7 +170,7 @@ export default async function ProTodayPage() {
                   seed="pro-heute-frei"
                   headingLevel="h3"
                   serif={false}
-                  title="Heute ist frei."
+                  title="Heute ist frei"
                   action={
                     <ButtonLink href={`${routes.pro.calendar()}?ansicht=arbeitszeiten`} variant="secondary">
                       Arbeitszeiten prüfen

@@ -165,7 +165,7 @@ export function PortfolioManager({
       ) : null}
       {items.length ? <AiLabel kind="images" srcs={items.map((it) => it.url)} className="-mt-3" /> : (
         <div className="rounded-card bg-surface-raised px-5 shadow-raised">
-          <EmptyState className="py-6!" seed="pro-portfolio" title="Noch kein Portfolio.">
+          <EmptyState className="py-6!" seed="pro-portfolio" title="Noch kein Portfolio">
             Zeig {minRecommended} oder mehr Arbeiten – Nägel, Make-up oder dein Set-up vor Ort. Profile mit Bildern werden deutlich häufiger gebucht.
           </EmptyState>
         </div>
@@ -252,7 +252,7 @@ export function PortfolioManager({
         >
           Hochladen
         </Button>
-        {full ? <p className="type-caption text-ink-muted">Du hast das Maximum von 24 Bildern erreicht.</p> : null}
+        {full ? <p className="type-caption text-ink-muted">Du hast das Maximum von 24 Bildern erreicht</p> : null}
       </form>
     </div>
   );

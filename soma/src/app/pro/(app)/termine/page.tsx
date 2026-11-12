@@ -18,10 +18,10 @@ const TABS: { slug: string; tab: ProBookingTab; label: string }[] = [
 ];
 
 const EMPTY: Record<ProBookingTab, { title: string; body: string }> = {
-  requests: { title: "Keine offenen Anfragen.", body: "Neue Anfragen erscheinen hier – mit der Zeit, die dir zum Antworten bleibt." },
-  upcoming: { title: "Noch keine Termine.", body: "Sobald Kundschaft bei dir bucht, findest du deine Termine hier." },
-  past: { title: "Noch keine vergangenen Termine.", body: "Abgeschlossene Termine und deine Verdienste findest du hier und unter Einnahmen." },
-  cancelled: { title: "Keine Stornierungen.", body: "Abgelehnte, abgelaufene und stornierte Termine landen hier." },
+  requests: { title: "Keine offenen Anfragen", body: "Neue Anfragen erscheinen hier – mit der Zeit, die dir zum Antworten bleibt." },
+  upcoming: { title: "Noch keine Termine", body: "Sobald Kundschaft bei dir bucht, findest du deine Termine hier." },
+  past: { title: "Noch keine vergangenen Termine", body: "Abgeschlossene Termine und deine Verdienste findest du hier und unter Einnahmen." },
+  cancelled: { title: "Keine Stornierungen", body: "Abgelehnte, abgelaufene und stornierte Termine landen hier." },
 };
 
 const PAGE_SIZE = 20;

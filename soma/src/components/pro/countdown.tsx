@@ -52,7 +52,7 @@ export function ResponseCountdown({
         ) : (
           <>
             <span className="type-label text-ink-muted">Antwortfrist abgelaufen</span>
-            <span className="type-caption text-ink-muted">Die Kundschaft wurde nicht belastet.</span>
+            <span className="type-caption text-ink-muted">Die Kundschaft wurde nicht belastet</span>
           </>
         )}
       </p>

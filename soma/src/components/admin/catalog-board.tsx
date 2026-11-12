@@ -40,7 +40,7 @@ export function CatalogBoard({ categories }: { categories: CategoryWithServices[
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-        <Notice kind="info" title="Ohne Deployment live." className="md:max-w-3xl">
+        <Notice kind="info" title="Ohne Deployment live" className="md:max-w-3xl">
           Neue oder geänderte Kategorien und Leistungen erscheinen sofort auf der Website, in der Suche und im Profi-Onboarding. Inaktive werden ausgeblendet; bestehende Buchungen bleiben unverändert.
         </Notice>
         <Button size="s" icon={<Icon icon={Plus} size={16} />} onClick={() => setEditor({ kind: "category", value: null })}>
@@ -49,7 +49,7 @@ export function CatalogBoard({ categories }: { categories: CategoryWithServices[
       </div>
 
       {categories.length === 0 ? (
-        <EmptyState title="Noch keine Kategorien.">Die erste Kategorie anlegen, dann erscheint sie hier.</EmptyState>
+        <EmptyState title="Noch keine Kategorien">Die erste Kategorie anlegen, dann erscheint sie hier.</EmptyState>
       ) : (
         categories.map((c) => (
           <section key={c.id} aria-labelledby={`cat-${c.id}`} className="flex flex-col gap-3">

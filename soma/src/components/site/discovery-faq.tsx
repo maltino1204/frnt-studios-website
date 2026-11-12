@@ -43,7 +43,7 @@ export function FaqList({ items, className }: { items: FaqItem[]; className?: st
 export function FaqSection({
   items,
   overline = "Fragen",
-  title = "Gut zu wissen.",
+  title = "Gut zu wissen",
   aside,
   id = "fragen",
   mobileLimit,

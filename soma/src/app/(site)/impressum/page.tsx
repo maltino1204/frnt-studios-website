@@ -24,7 +24,7 @@ export default function ImpressumPage() {
       overline="Rechtliches"
       crumb="Impressum"
       path={routes.imprint()}
-      title="Impressum."
+      title="Impressum"
       lead="Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)."
       sections={sections}
       placeholder

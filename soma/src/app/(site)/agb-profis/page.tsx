@@ -35,7 +35,7 @@ export default async function AgbProfisPage() {
       overline="Rechtliches"
       crumb="AGB für Profis"
       path="/agb-profis"
-      title="Bedingungen für Profis."
+      title="Bedingungen für Profis"
       lead={`Für selbstständige Profis, die ihre Behandlungen über ${BRAND_NAME} anbieten. Für Kundinnen und Kunden gelten die allgemeinen AGB.`}
       sections={sections}
       placeholder

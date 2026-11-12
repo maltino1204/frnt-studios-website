@@ -299,7 +299,7 @@ export default async function ProfilPage({ params, searchParams }: { params: Pro
               <p className={travel.within ? "type-label-s text-ink num" : "type-label-s text-warning"}>
                 {travel.within
                   ? `Für ${travel.postalCode}: ${formatDistance(travel.distanceKm)} · Anfahrt ${formatPrice(travel.feeCents)}`
-                  : `${travel.postalCode} liegt außerhalb des Einsatzgebiets.`}
+                  : `${travel.postalCode} liegt außerhalb des Einsatzgebiets`}
               </p>
             ) : null}
             <p className="type-caption text-ink-muted">Den genauen Standort von Profis zeigen wir aus Datenschutzgründen nicht an.</p>

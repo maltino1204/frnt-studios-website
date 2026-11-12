@@ -245,9 +245,9 @@ export function SlotPicker({
             {`${dayLabel(slot, now)} · ${formatTime(slot)}–${formatTime(end)} · ${formatDuration(offering.durationMinutes)} · ${locationPhrase}`}
           </p>
           {freeUntil && new Date(freeUntil).getTime() > now.getTime() ? (
-            <CheckLine>{`Kostenlos stornierbar bis ${deadlineText(freeUntil)}.`}</CheckLine>
+            <CheckLine>{`Kostenlos stornierbar bis ${deadlineText(freeUntil)}`}</CheckLine>
           ) : policy ? (
-            <p className="type-caption text-ink-muted">Für diesen kurzfristigen Termin gelten bereits Stornogebühren.</p>
+            <p className="type-caption text-ink-muted">Für diesen kurzfristigen Termin gelten bereits Stornogebühren</p>
           ) : null}
         </div>
       ) : null}

@@ -53,7 +53,7 @@ export default async function EntdeckenPage() {
         <header className="flex max-w-[44rem] flex-col gap-5">
           <p className="type-eyebrow text-ink-muted">Entdecken</p>
           <h1 className="type-display-m text-balance">
-            Ideen für <em>deinen nächsten Termin.</em>
+            Ideen für <em>deinen nächsten Termin</em>
           </h1>
           <p className="max-w-[36rem] type-lead text-ink-muted">Ausgewählte Behandlungen, beliebte Termine in deiner Stadt und neue Profis. Gebucht wird wie immer: mit echten freien Terminen.</p>
         </header>

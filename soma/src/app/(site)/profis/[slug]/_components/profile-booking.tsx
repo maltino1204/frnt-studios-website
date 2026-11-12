@@ -193,7 +193,7 @@ function BookingCta({ block }: { block?: boolean }) {
         <Button size="l" block={block} disabled>
           {blocked ? "Außerhalb des Einsatzgebiets" : "Uhrzeit wählen"}
         </Button>
-        {!blocked ? <p className="type-caption text-ink-muted">Wähl oben Tag und Uhrzeit.</p> : null}
+        {!blocked ? <p className="type-caption text-ink-muted">Wähl oben Tag und Uhrzeit</p> : null}
       </div>
     );
   }

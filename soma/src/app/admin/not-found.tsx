@@ -6,7 +6,7 @@ export default function AdminNotFound() {
   return (
     <EmptyState
       headingLevel="h1"
-      title="Eintrag nicht gefunden."
+      title="Eintrag nicht gefunden"
       action={
         <ButtonLink href={routes.admin.root()} size="s" variant="secondary">
           Zur Übersicht

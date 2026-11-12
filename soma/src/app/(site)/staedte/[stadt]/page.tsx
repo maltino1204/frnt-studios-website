@@ -90,7 +90,7 @@ async function StadtContent({ city }: { city: CityDTO }) {
         title={title}
         emphasis={emphasis}
         lead={intro.body ?? `Geprüfte Profis kommen in ${city.name} zu dir – nach Hause, ins Hotel oder ins Büro.`}
-        photo={{ src: images.editorial.arrival, alt: "", word: `${city.name}.`, tone: "brows-lashes", seed: `stadt:${city.slug}` }}
+        photo={{ src: images.editorial.arrival, alt: "", word: city.name, tone: "brows-lashes", seed: `stadt:${city.slug}` }}
         badges={
           <>
             <HeroBadge>
@@ -121,7 +121,7 @@ async function StadtContent({ city }: { city: CityDTO }) {
               <div className="flex max-w-reading flex-col gap-4">
                 <Overline>Behandlungen</Overline>
                 <h2 id="behandlungen-titel" className="type-display-l">
-                  Was in {city.name} zu dir kommt.
+                  Was in {city.name} zu dir kommt
                 </h2>
               </div>
             }
@@ -151,7 +151,7 @@ async function StadtContent({ city }: { city: CityDTO }) {
                 <div className="flex max-w-reading flex-col gap-4">
                   <Overline>Profis</Overline>
                   <h2 id="profis-titel" className="type-display-l">
-                    Profis in {city.name}.
+                    Profis in {city.name}
                   </h2>
                   <p className="type-body-l text-ink-muted">Geprüft und bewertet von Kundschaft, die wirklich gebucht hat.</p>
                 </div>
@@ -171,7 +171,7 @@ async function StadtContent({ city }: { city: CityDTO }) {
             <div className="flex flex-col gap-4 lg:col-span-4">
               <Overline>Städte</Overline>
               <h2 id="andere-titel" className="type-display-l">
-                Auch in diesen Städten.
+                Auch in diesen Städten
               </h2>
             </div>
             <LinkGrid

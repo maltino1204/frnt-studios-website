@@ -117,7 +117,7 @@ export function AddressManager({ addresses }: { addresses: AddressDTO[] }) {
     <div className="flex flex-col gap-6">
       {!addresses.length ? (
         <div className="rounded-card bg-surface-raised px-5 shadow-raised md:px-7">
-          <EmptyState title="Noch keine Adressen." seed="konto-adressen" className="py-8">
+          <EmptyState title="Noch keine Adressen" seed="konto-adressen" className="py-8">
             Speichere Zuhause, Hotel oder Büro – beim nächsten Termin wählst du mit einem Tipp.
           </EmptyState>
         </div>
@@ -174,7 +174,7 @@ export function AddressManager({ addresses }: { addresses: AddressDTO[] }) {
               <Icon icon={Plus} size={20} />
             </span>
             <span className="type-label">Adresse hinzufügen</span>
-            <span className="type-caption text-ink-muted">{full ? "Höchstens 20 Adressen." : "Zuhause, Hotel oder Büro"}</span>
+            <span className="type-caption text-ink-muted">{full ? "Höchstens 20 Adressen" : "Zuhause, Hotel oder Büro"}</span>
           </button>
         </li>
       </ul>

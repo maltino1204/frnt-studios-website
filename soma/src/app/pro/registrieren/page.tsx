@@ -74,7 +74,7 @@ export default async function ProRegisterPage({ searchParams }: PageProps<"/pro/
 
   if (!session) {
     return (
-      <WizardFrame current={0} title="Werde Profi auf SOMA." lead="Lege dein Konto an. Danach richtest du Profil, Leistungen und Verfügbarkeit ein." tip={TIPS.konto} aside={<AccountAside />}>
+      <WizardFrame current={0} title="Werde Profi auf SOMA" lead="Lege dein Konto an. Danach richtest du Profil, Leistungen und Verfügbarkeit ein." tip={TIPS.konto} aside={<AccountAside />}>
         <div className="rounded-card bg-surface-raised p-5 shadow-raised sm:p-6 lg:p-8">
           <AccountStep />
         </div>
@@ -85,7 +85,7 @@ export default async function ProRegisterPage({ searchParams }: PageProps<"/pro/
   if (session.role !== "provider") {
     return (
       <Container width="form" className="flex flex-col gap-6 pt-12">
-        <h1 className="type-display-s">Du bist mit einem Kundenkonto angemeldet.</h1>
+        <h1 className="type-display-s">Du bist mit einem Kundenkonto angemeldet</h1>
         <p className="type-body-s text-ink-muted">
           Ein Profi-Konto braucht eine eigene E-Mail-Adresse. Melde dich ab und registriere dich mit einer anderen Adresse als Profi.
         </p>
@@ -128,7 +128,7 @@ export default async function ProRegisterPage({ searchParams }: PageProps<"/pro/
 
   if (slug === "profil") {
     return (
-      <WizardFrame current={index} done={doneSlugs} title="Stell dich vor." lead="So erscheinst du in der Suche und auf deinem Profil." tip={TIPS.profil} notice={rejectedNote}>
+      <WizardFrame current={index} done={doneSlugs} title="Stell dich vor" lead="So erscheinst du in der Suche und auf deinem Profil." tip={TIPS.profil} notice={rejectedNote}>
         <div className="flex flex-col gap-5">
           <CardSection id="foto" title="Foto" description="Ein helles Porträt, Gesicht gut erkennbar.">
             <AvatarUpload avatarUrl={profile.avatarUrl} name={profile.displayName} />
@@ -145,7 +145,7 @@ export default async function ProRegisterPage({ searchParams }: PageProps<"/pro/
     const [services, catalog, terms] = await Promise.all([listProServices(session), listCatalog(), getProviderTerms()]);
     const hasActive = services.some((s) => s.isActive);
     return (
-      <WizardFrame current={index} done={doneSlugs} title="Leistungen und Preise." lead="Wähle aus dem Katalog, was du anbietest. Dauer und Preis legst du selbst fest." tip={TIPS.leistungen} notice={rejectedNote}>
+      <WizardFrame current={index} done={doneSlugs} title="Leistungen und Preise" lead="Wähle aus dem Katalog, was du anbietest. Dauer und Preis legst du selbst fest." tip={TIPS.leistungen} notice={rejectedNote}>
         <div className="flex flex-col gap-6">
           <ServicesEditor services={services} catalog={catalog} rates={terms.commission} />
           <StepNav back={prevSlug} next={next} canContinue={hasActive} hint="Lege mindestens eine buchbare Leistung an, um fortzufahren." />
@@ -157,7 +157,7 @@ export default async function ProRegisterPage({ searchParams }: PageProps<"/pro/
   if (slug === "einsatzgebiet") {
     const pc = profile.basePostalCode ? await lookupPostalCode(profile.basePostalCode) : null;
     return (
-      <WizardFrame current={index} done={doneSlugs} title="Dein Einsatzgebiet." lead="Von wo du startest, wie weit du fährst und was die Anfahrt kostet." tip={TIPS.einsatzgebiet} notice={rejectedNote}>
+      <WizardFrame current={index} done={doneSlugs} title="Dein Einsatzgebiet" lead="Von wo du startest, wie weit du fährst und was die Anfahrt kostet." tip={TIPS.einsatzgebiet} notice={rejectedNote}>
         <AreaStep profile={profile} cityLabel={pc?.cityName ?? null} next={next} />
       </WizardFrame>
     );
@@ -166,7 +166,7 @@ export default async function ProRegisterPage({ searchParams }: PageProps<"/pro/
   if (slug === "verfuegbarkeit") {
     const hours = await getWeeklyHours(session);
     return (
-      <WizardFrame current={index} done={doneSlugs} title="Wann du arbeitest." lead="Lege deine regelmäßigen Zeiten fest. Urlaub und freie Tage trägst du später im Kalender ein." tip={TIPS.verfuegbarkeit} notice={rejectedNote}>
+      <WizardFrame current={index} done={doneSlugs} title="Wann du arbeitest" lead="Lege deine regelmäßigen Zeiten fest. Urlaub und freie Tage trägst du später im Kalender ein." tip={TIPS.verfuegbarkeit} notice={rejectedNote}>
         <HoursStep initial={hours} next={next} />
       </WizardFrame>
     );
@@ -176,7 +176,7 @@ export default async function ProRegisterPage({ searchParams }: PageProps<"/pro/
     const [documents, services, categories, terms] = await Promise.all([listDocuments(session), listProServices(session), listCategories(), getProviderTerms()]);
     const requirements = buildRequirements(terms.baseRequiredDocuments, categories, services, onboarding.missingDocuments);
     return (
-      <WizardFrame current={index} done={doneSlugs} title="Verifizierung." lead="Lade die Nachweise hoch. Für manche Kategorien brauchen wir zusätzlich eine Qualifikation." tip={TIPS.verifizierung} notice={rejectedNote}>
+      <WizardFrame current={index} done={doneSlugs} title="Verifizierung" lead="Lade die Nachweise hoch. Für manche Kategorien brauchen wir zusätzlich eine Qualifikation." tip={TIPS.verifizierung} notice={rejectedNote}>
         <div className="flex flex-col gap-6">
           <DocumentsManager requirements={requirements} documents={documents} />
           <StepNav back={prevSlug} next={next} canContinue={done("documents")} hint="Sobald alle benötigten Nachweise hochgeladen sind, geht es weiter. Die Prüfung selbst läuft danach." />
@@ -189,10 +189,10 @@ export default async function ProRegisterPage({ searchParams }: PageProps<"/pro/
     const settings = await getProSettings(session);
     const devPayments = (process.env.PAYMENTS_PROVIDER ?? "dev") !== "stripe";
     return (
-      <WizardFrame current={index} done={doneSlugs} title="Auszahlungen einrichten." lead="Verbinde ein Konto, auf das wir deine Einnahmen überweisen." tip={TIPS.auszahlung} notice={rejectedNote}>
+      <WizardFrame current={index} done={doneSlugs} title="Auszahlungen einrichten" lead="Verbinde ein Konto, auf das wir deine Einnahmen überweisen." tip={TIPS.auszahlung} notice={rejectedNote}>
         <div className="flex flex-col gap-6">
           {settings.payoutsEnabled ? (
-            <Notice kind="success" title="Auszahlungen sind eingerichtet.">
+            <Notice kind="success" title="Auszahlungen sind eingerichtet">
               {devPayments ? "Testmodus: Die Einrichtung wurde simuliert, es wurden keine echten Daten abgefragt." : "Dein Konto bei Stripe ist verbunden."}
             </Notice>
           ) : (
@@ -374,7 +374,7 @@ function SubmittedView({ name, onboarding, payoutsEnabled, ownClientRate }: { na
               <Status tone={PROVIDER_STATUS_TONE[onboarding.status]}>{PROVIDER_STATUS_LABEL[onboarding.status]}</Status>
               <h1 className="type-display-m">
                 {suspended ? (
-                  "Dein Profil ist pausiert."
+                  "Dein Profil ist pausiert"
                 ) : (
                   <>
                     Danke, {first}.<br />

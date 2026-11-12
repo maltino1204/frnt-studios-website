@@ -234,7 +234,7 @@ export default function MarkePage() {
         eyebrow="1 · Logo"
         title={
           <>
-            Drei Richtungen, ein Zeichen.
+            Drei Richtungen, ein Zeichen
           </>
         }
         lead="Jede Richtung ist aus eigenen Formen gebaut (Ellipsen, Bänder, analytische Kurven), keine Schrift diente als Rohmaterial. Bewertet nach Originalität, Eleganz, Skalierbarkeit und Einprägsamkeit (0–10). Das Zeichen ist seit v1.1 das S im O."
@@ -368,37 +368,37 @@ export default function MarkePage() {
             <div className={`${s.stage} ${s.onBone}`}>
               <Wordmark />
             </div>
-            <p className={s.caption}>Primär: Espresso auf Bone.</p>
+            <p className={s.caption}>Primär: Espresso auf Bone</p>
           </div>
           <div>
             <div className={`${s.stage} ${s.onEspresso}`}>
               <Wordmark />
             </div>
-            <p className={s.caption}>Dunkel: Bone auf Espresso.</p>
+            <p className={s.caption}>Dunkel: Bone auf Espresso</p>
           </div>
           <div>
             <div className={`${s.stage} ${s.onOxblood}`}>
               <Wordmark />
             </div>
-            <p className={s.caption}>Markenmoment: Bone auf Oxblood.</p>
+            <p className={s.caption}>Markenmoment: Bone auf Oxblood</p>
           </div>
           <div>
             <div className={`${s.stage} ${s.onWhite}`}>
               <Wordmark />
             </div>
-            <p className={s.caption}>Monochrom Schwarz (Druck, Behörden, Fax).</p>
+            <p className={s.caption}>Monochrom Schwarz (Druck, Behörden, Fax)</p>
           </div>
           <div>
             <div className={`${s.stage} ${s.onBlack}`}>
               <Wordmark />
             </div>
-            <p className={s.caption}>Monochrom Weiß (Foto mit Scrim, Prägung).</p>
+            <p className={s.caption}>Monochrom Weiß (Foto mit Scrim, Prägung)</p>
           </div>
           <div>
             <div className={`${s.stage} ${s.onBone}`} style={{ color: P.oxblood.value }}>
               <Wordmark />
             </div>
-            <p className={s.caption}>Oxblood auf Bone: nur Druck und Verpackung, nie im UI.</p>
+            <p className={s.caption}>Oxblood auf Bone: nur Druck und Verpackung, nie im UI</p>
           </div>
         </div>
 
@@ -407,19 +407,19 @@ export default function MarkePage() {
             <div className={`${s.stage} ${s.onBone}`} style={{ minHeight: 240 }}>
               <Lockup lock={BRAND.final.descriptor} label="SOMA, Beauty & Wellness, wherever you are." style={{ maxWidth: 360 }} />
             </div>
-            <p className={s.caption}>Sekundär: mit Deskriptor (Instrument Sans Medium, gesperrt, in Pfaden).</p>
+            <p className={s.caption}>Sekundär: mit Deskriptor (Instrument Sans Medium, gesperrt, in Pfaden)</p>
           </div>
           <div>
             <div className={`${s.stage} ${s.onEspresso}`} style={{ minHeight: 240 }}>
               <Lockup lock={BRAND.final.tagline} label="SOMA, Your body. Your place." style={{ maxWidth: 360 }} />
             </div>
-            <p className={s.caption}>Mit Tagline (Newsreader Display Italic, in Pfaden).</p>
+            <p className={s.caption}>Mit Tagline (Newsreader Display Italic, in Pfaden)</p>
           </div>
           <div>
             <div className={`${s.stage} ${s.onOxblood}`} style={{ minHeight: 240 }}>
               <Lockup lock={BRAND.final.stacked} label="SOMA Zeichen und Wortmarke" style={{ maxWidth: 170 }} />
             </div>
-            <p className={s.caption}>Gestapelt: Zeichen über Wortmarke (Social, Verpackung, Splash).</p>
+            <p className={s.caption}>Gestapelt: Zeichen über Wortmarke (Social, Verpackung, Splash)</p>
           </div>
         </div>
 
@@ -749,7 +749,7 @@ export default function MarkePage() {
         eyebrow="4 · Motiv"
         title={
           <>
-            Der Bogen: die obere Hälfte des O.
+            Der Bogen: die obere Hälfte des O
           </>
         }
         lead="Ein Fenster, eine Tür, ein Ort: Bilder öffnen sich im Bogen, der exakt aus dem Wortmarken-O konstruiert ist. Zwei Bögen stehen im Kontrapost-Versatz, wie die zwei Hälften des S. Bewegung heißt Ankommen: Bilder steigen 16 px und kommen zur Ruhe."
@@ -825,7 +825,7 @@ export default function MarkePage() {
         eyebrow="5 · Ikonografie"
         title={
           <>
-            Lucide, auf SOMA gestimmt.
+            Lucide, auf SOMA gestimmt
           </>
         }
         lead="24-px-Raster, 2 px Schutzzone, 1,5 px absoluter Strich, runde Enden. Lucide passt mit diesen Einstellungen. Eigene Icons nur für Orte und Kategorien, wo Lucide keine klischeefreie Metapher hat; Tür und Finger tragen den Bogen."
@@ -874,7 +874,7 @@ export default function MarkePage() {
         eyebrow="6 · Komponenten"
         title={
           <>
-            Ruhig im Bild, klar in der Funktion.
+            Ruhig im Bild, klar in der Funktion
           </>
         }
         lead="Die Kernkomponenten mit ihren Zuständen. Die Werte entsprechen brand/DESIGN_TOKENS/tokens.css, die Produktkomponenten in src/components/ui folgen ihnen."

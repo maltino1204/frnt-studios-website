@@ -169,7 +169,7 @@ export function ServicesEditor({ services, catalog, rates }: { services: ProServ
         </div>
       ) : (
         <div className="rounded-card bg-surface-raised px-5 shadow-raised">
-          <EmptyState className="py-6!" seed="pro-leistungen" title="Noch keine Leistungen.">
+          <EmptyState className="py-6!" seed="pro-leistungen" title="Noch keine Leistungen">
             Wähle aus dem SOMA-Katalog, was du anbietest, und leg Dauer und Preis fest. Kundschaft sieht immer den Endpreis inklusive Anfahrt.
           </EmptyState>
         </div>

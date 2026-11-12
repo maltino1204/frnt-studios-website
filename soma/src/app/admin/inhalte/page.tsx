@@ -49,7 +49,7 @@ export default async function ContentPage({ searchParams }: { searchParams: Prom
     <>
       <AdminPageHeader group="System" title="Inhalte" description="Texte der Website ohne Deployment pflegen. Änderungen sind nach dem Speichern sofort live und werden protokolliert." />
       {blocks.length === 0 ? (
-        <EmptyState seed="inhalte-leer" title="Keine Inhaltsblöcke.">Die Seed-Daten legen die Standardblöcke an.</EmptyState>
+        <EmptyState seed="inhalte-leer" title="Keine Inhaltsblöcke">Die Seed-Daten legen die Standardblöcke an.</EmptyState>
       ) : (
         <div className="grid items-start gap-4 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-6">
           <nav aria-label="Inhaltsblöcke" className="flex min-w-0 flex-col gap-3 lg:sticky lg:top-6 lg:gap-5">

@@ -79,7 +79,7 @@ export default async function BookingsPage({ searchParams }: { searchParams: Pro
         </FilterForm>
 
         {list.items.length === 0 ? (
-          <EmptyState seed="buchungen-leer" title="Keine Buchungen gefunden.">
+          <EmptyState seed="buchungen-leer" title="Keine Buchungen gefunden">
             {active ? "Für diese Filter gibt es keine Buchungen. Filter lockern oder zurücksetzen." : "Sobald Kundschaft bucht, erscheinen Buchungen hier."}
           </EmptyState>
         ) : (

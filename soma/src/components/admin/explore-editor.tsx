@@ -388,7 +388,7 @@ export function ExploreEditor({ initial, options, covers }: { initial: AdminExpl
               Vorschau der Seite
             </ButtonLink>
           ) : (
-            <p className="type-caption text-ink-muted">Nach dem Speichern gibt es eine Vorschau der ganzen Seite.</p>
+            <p className="type-caption text-ink-muted">Nach dem Speichern gibt es eine Vorschau der ganzen Seite</p>
           )}
         </Card>
 

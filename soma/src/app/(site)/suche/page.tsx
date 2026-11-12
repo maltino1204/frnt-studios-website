@@ -161,7 +161,7 @@ export default async function SuchePage({ searchParams }: { searchParams: Promis
     return (
       <PromptLayout
         overline="Postleitzahl unbekannt"
-        title={`Die Postleitzahl ${plz} kennen wir nicht.`}
+        title={`Die Postleitzahl ${plz} kennen wir nicht`}
         tone={category?.slug}
         lead="Bitte prüf die Eingabe. Wir arbeiten mit fünfstelligen deutschen Postleitzahlen."
       >
@@ -310,14 +310,14 @@ export default async function SuchePage({ searchParams }: { searchParams: Promis
                     ) : null}
                   </>
                 ) : notLaunched ? (
-                  <EmptyCard seed={emptySeed} tone={category?.slug} title={`In ${plz} gibt es noch keine Profis auf ${BRAND_NAME}.`}>
+                  <EmptyCard seed={emptySeed} tone={category?.slug} title={`In ${plz} gibt es noch keine Profis auf ${BRAND_NAME}`}>
                     <p className="type-body-s text-ink-muted">
                       {`${launchCities.length ? `${BRAND_NAME} startet in ${joinCities(launchCities)}. ` : ""}Sollen wir dir Bescheid geben, sobald es in ${plz} losgeht?`}
                     </p>
                     <WaitlistForm postalCode={plz} categorySlug={category?.slug} />
                   </EmptyCard>
                 ) : noSupply ? (
-                  <EmptyCard seed={emptySeed} tone={category?.slug} title={`In ${city ?? plz} gibt es noch keine Profis für ${what}.`}>
+                  <EmptyCard seed={emptySeed} tone={category?.slug} title={`In ${city ?? plz} gibt es noch keine Profis für ${what}`}>
                     <p className="type-body-s text-ink-muted">{`Hinterlass deine E-Mail-Adresse – wir melden uns, sobald ${what} in ${plz} buchbar ist.`}</p>
                     {service && category && categoryHasSupply ? (
                       <ButtonLink href={searchHref({ ...state, leistung: null, dauer: null })} variant="secondary">
@@ -327,7 +327,7 @@ export default async function SuchePage({ searchParams }: { searchParams: Promis
                     <WaitlistForm postalCode={plz} categorySlug={category?.slug} />
                   </EmptyCard>
                 ) : datum ? (
-                  <EmptyCard seed={emptySeed} tone={category?.slug} title={`Am ${formatDay(`${datum}T12:00:00Z`)}, ist in ${plz} alles ausgebucht.`}>
+                  <EmptyCard seed={emptySeed} tone={category?.slug} title={`Am ${formatDay(`${datum}T12:00:00Z`)}, ist in ${plz} alles ausgebucht`}>
                     {nextDays.length ? (
                       <>
                         <p className="type-body-s text-ink-muted">An diesen Tagen sind noch Termine frei:</p>
@@ -356,7 +356,7 @@ export default async function SuchePage({ searchParams }: { searchParams: Promis
                   <EmptyCard
                     seed={emptySeed}
                     tone={category?.slug}
-                    title={filtersActive ? "Mit diesen Filtern ist gerade nichts frei." : `In ${plz} ist in den nächsten 7${NBSP}Tagen nichts frei.`}
+                    title={filtersActive ? "Mit diesen Filtern ist gerade nichts frei" : `In ${plz} ist in den nächsten 7${NBSP}Tagen nichts frei`}
                   >
                     <p className="type-body-s text-ink-muted">
                       {filtersActive

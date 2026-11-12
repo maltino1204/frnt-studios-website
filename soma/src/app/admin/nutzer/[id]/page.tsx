@@ -57,7 +57,7 @@ export default async function UserDetailPage({ params }: { params: Promise<{ id:
         <div className="flex min-w-0 flex-col gap-8 lg:gap-10">
           <AdminSection id="bookings" title="Buchungen" description={u.bookingsCount ? `Die letzten ${Math.min(20, u.bookingsCount)} von ${formatInt(u.bookingsCount)} Buchungen.` : undefined}>
             {d.bookings.length === 0 ? (
-              <SectionEmpty seed={`nutzer-buchungen-${u.id}`} title="Noch keine Buchungen." />
+              <SectionEmpty seed={`nutzer-buchungen-${u.id}`} title="Noch keine Buchungen" />
             ) : (
               <AdminTable label="Buchungen">
                 <thead>
@@ -100,7 +100,7 @@ export default async function UserDetailPage({ params }: { params: Promise<{ id:
                 </Card>
               ) : null}
               {d.credits.entries.length === 0 ? (
-                <SectionEmpty seed={`guthaben-${u.id}`} title="Noch keine Guthabenbewegungen." />
+                <SectionEmpty seed={`guthaben-${u.id}`} title="Noch keine Guthabenbewegungen" />
               ) : (
                 <AdminTable label="Guthabenbewegungen">
                   <thead>

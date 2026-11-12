@@ -141,7 +141,7 @@ export default async function AdminOverviewPage({ searchParams }: { searchParams
                 action={<MutedLink href={`${routes.admin.providers()}?status=pruefung`}>Alle anzeigen</MutedLink>}
               >
                 {queue.length === 0 ? (
-                  <QueueEmpty>Keine Profis warten auf Prüfung.</QueueEmpty>
+                  <QueueEmpty>Keine Profis warten auf Prüfung</QueueEmpty>
                 ) : (
                   <QueueList>
                     {queue.slice(0, 5).map((p) => (
@@ -171,7 +171,7 @@ export default async function AdminOverviewPage({ searchParams }: { searchParams
                 action={<MutedLink href={routes.admin.disputes()}>Alle anzeigen</MutedLink>}
               >
                 {disputes.length === 0 ? (
-                  <QueueEmpty>Keine offenen Streitfälle.</QueueEmpty>
+                  <QueueEmpty>Keine offenen Streitfälle</QueueEmpty>
                 ) : (
                   <QueueList>
                     {disputes.slice(0, 5).map((d) => (
@@ -198,7 +198,7 @@ export default async function AdminOverviewPage({ searchParams }: { searchParams
                 }
               >
                 {ops.documentAlerts.length === 0 ? (
-                  <QueueEmpty>Keine abgelaufenen oder abgelehnten Pflichtdokumente.</QueueEmpty>
+                  <QueueEmpty>Keine abgelaufenen oder abgelehnten Pflichtdokumente</QueueEmpty>
                 ) : (
                   <QueueList>
                     {ops.documentAlerts.map((a) => (
@@ -227,7 +227,7 @@ export default async function AdminOverviewPage({ searchParams }: { searchParams
                 action={<MutedLink href={`${routes.admin.bookings()}?status=requested`}>Alle anzeigen</MutedLink>}
               >
                 {ops.expiringRequests.length === 0 ? (
-                  <QueueEmpty>Keine offenen Anfragen.</QueueEmpty>
+                  <QueueEmpty>Keine offenen Anfragen</QueueEmpty>
                 ) : (
                   <QueueList>
                     {ops.expiringRequests.map((r) => {
@@ -262,7 +262,7 @@ export default async function AdminOverviewPage({ searchParams }: { searchParams
                 action={<MutedLink href={`${routes.admin.payments()}?status=failed`}>Alle anzeigen</MutedLink>}
               >
                 {ops.failedPayments.length === 0 ? (
-                  <QueueEmpty>Keine fehlgeschlagenen Zahlungen.</QueueEmpty>
+                  <QueueEmpty>Keine fehlgeschlagenen Zahlungen</QueueEmpty>
                 ) : (
                   <QueueList>
                     {ops.failedPayments.map((p) => (
@@ -306,7 +306,7 @@ export default async function AdminOverviewPage({ searchParams }: { searchParams
 
         <div className="grid gap-3 lg:grid-cols-2 lg:gap-4">
           <PanelCard title="Buchungen nach Status" action={<span className="type-caption text-ink-muted">erstellt im Zeitraum</span>} bodyClassName="px-4 py-2 sm:px-5">
-            {statusRows.length ? <BarList rows={statusRows} /> : <QueueEmpty>Keine Buchungen im Zeitraum.</QueueEmpty>}
+            {statusRows.length ? <BarList rows={statusRows} /> : <QueueEmpty>Keine Buchungen im Zeitraum</QueueEmpty>}
           </PanelCard>
           <PanelCard title="Funnel" action={<span className="type-caption text-ink-muted">Suche → Buchung → Abschluss</span>} bodyClassName="flex flex-col px-4 py-2 sm:px-5">
             <BarList

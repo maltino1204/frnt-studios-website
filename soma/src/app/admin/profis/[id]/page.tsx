@@ -76,7 +76,7 @@ export default async function ProviderDetailPage({ params }: { params: Promise<{
         <div id="approval-blocked" className="mb-6 lg:mb-8">
           <Notice
             kind="warning"
-            title={p.missingDocuments.length === 1 ? "1 Pflichtdokument fehlt oder ist ungeprüft." : `${p.missingDocuments.length} Pflichtdokumente fehlen oder sind ungeprüft.`}
+            title={p.missingDocuments.length === 1 ? "1 Pflichtdokument fehlt oder ist ungeprüft" : `${p.missingDocuments.length} Pflichtdokumente fehlen oder sind ungeprüft`}
           >
             <p>Eine Freigabe ist erst möglich, wenn alle Pflichtdokumente vorliegen und geprüft sind:</p>
             <ul className="mt-1 list-disc pl-4">
@@ -92,7 +92,7 @@ export default async function ProviderDetailPage({ params }: { params: Promise<{
         <div className="flex min-w-0 flex-col gap-8 lg:gap-10">
           <AdminSection id="docs" title="Dokumente" count={p.documents.length || undefined} description="Private Dateien öffnen sich in einem neuen Tab (nur für Admins und den Profi abrufbar).">
             {p.documents.length === 0 ? (
-              <SectionEmpty seed={`docs-${p.profile.slug}`} title="Noch keine Dokumente.">
+              <SectionEmpty seed={`docs-${p.profile.slug}`} title="Noch keine Dokumente">
                 Der Profi hat bisher nichts hochgeladen.
               </SectionEmpty>
             ) : (
@@ -192,7 +192,7 @@ export default async function ProviderDetailPage({ params }: { params: Promise<{
 
           <AdminSection id="missing" title="Pflichtdokumente" description="Plattformweite Anforderungen und Nachweise je angebotener Kategorie. Zählt erst, wenn das Dokument geprüft ist.">
             {grouped.length === 0 ? (
-              <Notice kind="success" title="Alle Pflichtdokumente liegen geprüft vor." />
+              <Notice kind="success" title="Alle Pflichtdokumente liegen geprüft vor" />
             ) : (
               <Card className="divide-y divide-line">
                 {grouped.map((g) => (
@@ -213,7 +213,7 @@ export default async function ProviderDetailPage({ params }: { params: Promise<{
 
           <AdminSection id="services" title="Leistungen" count={p.services.length || undefined}>
             {p.services.length === 0 ? (
-              <SectionEmpty seed={`leistungen-${p.profile.slug}`} title="Keine Leistungen angelegt." />
+              <SectionEmpty seed={`leistungen-${p.profile.slug}`} title="Keine Leistungen angelegt" />
             ) : (
               <AdminTable label="Leistungen">
                 <thead>

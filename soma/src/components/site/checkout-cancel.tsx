@@ -162,7 +162,7 @@ export function CancelBooking({
             <p>{`${providerName} hat noch nicht zugesagt. Die Reservierung auf deiner Karte wird aufgehoben – belastet wird nichts.`}</p>
           ) : inGrace && graceEnd !== null ? (
             <>
-              <CheckLine>{`In den ersten ${graceMinutes}\u00a0Minuten nach der Buchung immer kostenlos stornierbar – noch bis ${formatTime(new Date(graceEnd))}\u00a0Uhr.`}</CheckLine>
+              <CheckLine>{`In den ersten ${graceMinutes}\u00a0Minuten nach der Buchung immer kostenlos stornierbar – noch bis ${formatTime(new Date(graceEnd))}\u00a0Uhr`}</CheckLine>
               <p>{`Die Reservierung über ${formatPriceExact(preview.refundCents)} geben wir vollständig frei.`}</p>
             </>
           ) : free ? (

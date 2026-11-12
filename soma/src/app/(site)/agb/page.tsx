@@ -32,7 +32,7 @@ export default async function AgbPage() {
       overline="Rechtliches"
       crumb="AGB"
       path={routes.terms()}
-      title="Allgemeine Geschäfts­bedingungen."
+      title="Allgemeine Geschäfts­bedingungen"
       lead={`Für Kundinnen und Kunden, die über ${BRAND_NAME} Termine buchen. Für Profis gelten eigene Bedingungen.`}
       sections={sections}
       placeholder

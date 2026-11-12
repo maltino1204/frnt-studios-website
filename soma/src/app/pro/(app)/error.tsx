@@ -12,7 +12,7 @@ export default function ProError({ error, retry }: { error: unknown; retry: () =
   return (
     <div className="mx-auto w-full max-w-[72rem] px-(--space-gutter) pt-10">
       <EmptyState
-        title="Das hat gerade nicht geklappt."
+        title="Das hat gerade nicht geklappt"
         action={
           <div className="flex flex-wrap gap-2">
             <Button onClick={() => retry()}>Erneut versuchen</Button>

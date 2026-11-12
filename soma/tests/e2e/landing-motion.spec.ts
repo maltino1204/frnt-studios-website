@@ -338,7 +338,7 @@ function watchErrors(page: Page) {
 /** The page is whole: seven chapters, no root error page, every hydrated island in place. */
 async function expectWhole(page: Page, errors: string[]) {
   await expect(page.locator("main section[data-chapter]")).toHaveCount(7);
-  await expect(page.getByText("Das hat nicht geklappt.")).toHaveCount(0);
+  await expect(page.getByText("Das hat nicht geklappt")).toHaveCount(0);
   expect(errors, "no page or console errors").toEqual([]);
 }
 
@@ -486,7 +486,7 @@ test("an island that throws falls back to its static content; the page keeps its
   await open(page, "?motion=lite");
   await expect.poll(() => failed.length, { timeout: 10_000 }).toBeGreaterThan(0);
   await expect(page.locator("main section[data-chapter]")).toHaveCount(7);
-  await expect(page.getByText("Das hat nicht geklappt.")).toHaveCount(0);
+  await expect(page.getByText("Das hat nicht geklappt")).toHaveCount(0);
   expect(failed).toEqual(expect.arrayContaining(["[landing] the Profis auf SOMA arrows failed", "[landing] the 03 step buttons failed"]));
   // the arrows are gone, the rail and its cards are still there; the steps still read and scroll natively
   await expect(page.locator('#profis button[aria-label="Weiter"]')).toHaveCount(0);

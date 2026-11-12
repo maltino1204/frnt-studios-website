@@ -26,7 +26,7 @@ export default async function RegistrierenPage({ searchParams }: { searchParams:
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-4">
         <Overline>Neu bei SOMA</Overline>
-        <h1 className="type-h1">Konto erstellen.</h1>
+        <h1 className="type-h1">Konto erstellen</h1>
         <p className="type-body text-ink-muted">Mit einem Konto buchst du geprüfte Profis zu dir nach Hause, ins Hotel oder ins Büro – und behältst deine Termine im Blick.</p>
       </div>
       <RegisterForm next={next} referralCode={referral} inviteCode={one(sp.einladung)?.slice(0, 16) ?? null} />

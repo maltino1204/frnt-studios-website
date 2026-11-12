@@ -115,7 +115,7 @@ export function RequestActions({
 
   return (
     <div className={cn("flex flex-col gap-3", className)}>
-      {accepted ? <SuccessOverlay title="Angenommen." body="Die Kundschaft wird benachrichtigt. Du findest den Termin in deinem Kalender." /> : null}
+      {accepted ? <SuccessOverlay title="Angenommen" body="Die Kundschaft wird benachrichtigt. Du findest den Termin in deinem Kalender." /> : null}
       {withNote ? (
         <Textarea
           id={noteId}
@@ -411,7 +411,7 @@ export function StartBookingButton({
           <p className="type-label text-ink" suppressHydrationWarning>
             {`Start ab ${berlinDateKey(earliest) === berlinDateKey() ? "" : `${formatDayShort(earliest)}, `}${formatTime(earliest)} Uhr möglich`}
           </p>
-          <p className="type-caption text-ink-muted">„Termin starten“ erscheint hier 30 Minuten vor Beginn.</p>
+          <p className="type-caption text-ink-muted">„Termin starten“ erscheint hier 30 Minuten vor Beginn</p>
         </div>
       </div>
     );
@@ -466,7 +466,7 @@ export function StartBookingButton({
                   ) : null}
                 </>
               ) : (
-                <p className="type-caption text-ink-muted">Die Ziffern stehen in der Buchungsbestätigung der Kundschaft.</p>
+                <p className="type-caption text-ink-muted">Die Ziffern stehen in der Buchungsbestätigung der Kundschaft</p>
               )}
             </div>
           </fieldset>
@@ -526,7 +526,7 @@ export function CompleteBookingButton({ bookingId, payoutCents, canComplete = tr
         <Button size="l" block disabled icon={<Icon icon={Check} />}>
           Termin abschließen
         </Button>
-        {startsAt ? <p className="type-caption text-ink-muted">Abschließen ab {formatTime(startsAt)} Uhr (geplanter Beginn).</p> : null}
+        {startsAt ? <p className="type-caption text-ink-muted">Abschließen ab {formatTime(startsAt)} Uhr (geplanter Beginn)</p> : null}
       </div>
     );
   }
@@ -538,7 +538,7 @@ export function CompleteBookingButton({ bookingId, payoutCents, canComplete = tr
       <Modal
         open={open}
         onClose={() => (done ? undefined : setOpen(false))}
-        title={done ? "Abgeschlossen." : "Termin abschließen?"}
+        title={done ? "Abgeschlossen" : "Termin abschließen?"}
         actions={
           done ? null : (
             <>
@@ -566,7 +566,7 @@ export function CompleteBookingButton({ bookingId, payoutCents, canComplete = tr
               <span className="type-body-s text-ink-muted">Deine Auszahlung</span>
               <span className="type-heading-m text-ink num">{formatPrice(payoutCents)}</span>
             </div>
-            <p className="mt-3 type-caption">Verfügbar 48 Stunden nach dem Termin, sofern kein Einspruch eingeht.</p>
+            <p className="mt-3 type-caption">Verfügbar 48 Stunden nach dem Termin, sofern kein Einspruch eingeht</p>
             {error ? <Notice kind="danger" className="mt-4">{error}</Notice> : null}
           </>
         )}

@@ -60,7 +60,7 @@ export default async function ProCalendarPage({ searchParams }: PageProps<"/pro/
         {view === "uebersicht" ? (
           <>
             {cal.weeklyHours.length === 0 ? (
-              <Notice kind="warning" title="Noch keine Arbeitszeiten.">
+              <Notice kind="warning" title="Noch keine Arbeitszeiten">
                 Ohne Arbeitszeiten bist du nicht buchbar. <a href={`${routes.pro.calendar()}?ansicht=arbeitszeiten`}>Arbeitszeiten eintragen</a>
               </Notice>
             ) : null}

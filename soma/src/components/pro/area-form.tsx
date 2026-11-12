@@ -196,7 +196,7 @@ export function AreaForm({
             />
           </div>
           <p className="type-heading-m">
-            Für <span className="num">{ex}&nbsp;km</span> Entfernung zahlt die Kundschaft <span className="num whitespace-nowrap">{formatPrice(exampleFee)}</span> Anfahrt.
+            Für <span className="num">{ex}&nbsp;km</span> Entfernung zahlt die Kundschaft <span className="num whitespace-nowrap">{formatPrice(exampleFee)}</span> Anfahrt
           </p>
           <dl className="grid grid-cols-3 gap-2 sm:grid-cols-6">
             {marks.map((d) => (

@@ -44,7 +44,7 @@ export default async function StornierungPage() {
       path="/stornierung"
       title={
         <>
-          Stornieren, <em>ohne Kleingedrucktes.</em>
+          Stornieren, <em>ohne Kleingedrucktes</em>
         </>
       }
       lead={`Pläne ändern sich. Deshalb siehst du bei jeder Buchung die genaue Frist mit Datum und Uhrzeit – und hier, wie ${BRAND_NAME} grundsätzlich rechnet.`}

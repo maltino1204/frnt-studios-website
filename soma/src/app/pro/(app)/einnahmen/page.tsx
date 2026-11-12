@@ -115,7 +115,7 @@ export default async function ProEarningsPage({ searchParams }: PageProps<"/pro/
       <ProHeader title="Einnahmen" description={`Du bekommst dein Geld ${terms.payoutHoldHours} Stunden nach dem Termin, sofern kein Einspruch eingeht. Die Anfahrt ist immer provisionsfrei.`} />
 
       {justConnected && settings.payoutsEnabled ? (
-        <Notice kind="success" title="Auszahlungen eingerichtet.">
+        <Notice kind="success" title="Auszahlungen eingerichtet">
           {devPayments ? "Im Testmodus wurde die Einrichtung simuliert – es wurden keine echten Konto- oder Ausweisdaten abgefragt." : "Dein Auszahlungskonto ist verbunden."}
         </Notice>
       ) : null}
@@ -276,7 +276,7 @@ export default async function ProEarningsPage({ searchParams }: PageProps<"/pro/
           </>
         ) : (
           <div className="rounded-card bg-surface-raised px-5 shadow-raised">
-            <EmptyState className="py-6!" seed="pro-einnahmen" title="Noch keine Einnahmen.">
+            <EmptyState className="py-6!" seed="pro-einnahmen" title="Noch keine Einnahmen">
               Sobald du den ersten Termin abschließt, siehst du hier, was du verdienst.
             </EmptyState>
           </div>

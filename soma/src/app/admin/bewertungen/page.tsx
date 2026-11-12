@@ -78,7 +78,7 @@ export default async function ReviewsModerationPage({ searchParams }: { searchPa
         </div>
 
         {list.items.length === 0 ? (
-          <EmptyState seed="bewertungen-leer" title="Keine Bewertungen gefunden.">{q ? `Nichts passt zu „${q}“.` : "Für diese Filter gibt es keine Bewertungen."}</EmptyState>
+          <EmptyState seed="bewertungen-leer" title="Keine Bewertungen gefunden">{q ? `Nichts passt zu „${q}“.` : "Für diese Filter gibt es keine Bewertungen."}</EmptyState>
         ) : (
           <div>
             <AdminTable label="Bewertungen" stickyHeader>

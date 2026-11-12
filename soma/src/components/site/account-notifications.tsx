@@ -89,7 +89,7 @@ export function NotificationInbox({ items, renderedAt }: { items: NotificationDT
   if (!list.length) {
     return (
       <div className="rounded-card bg-surface-raised px-5 shadow-raised md:px-7">
-        <EmptyState title="Alles gelesen." seed="konto-mitteilungen" className="py-8">
+        <EmptyState title="Alles gelesen" seed="konto-mitteilungen" className="py-8">
           Neuigkeiten zu deinen Terminen erscheinen hier.
         </EmptyState>
       </div>

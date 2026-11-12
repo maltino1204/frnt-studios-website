@@ -90,7 +90,7 @@ test("a decline note with a phone number is refused; a clean reason declines (N3
   await page.context().clearCookies();
   await login(page, USERS.customer);
   await page.goto(`/buchung/${id}`);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Leider abgesagt.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Leider abgesagt");
   await expect(page.locator("main")).not.toContainText("0170 1234567");
 });
 
@@ -137,7 +137,7 @@ test("request checkout states the concrete answer deadline (N6)", async ({ page 
   const href = await findSlot(page, "Auf Anfrage");
   test.skip(!href, "no request-mode slot in the next 9 days");
   await page.goto(href!);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Termin anfragen.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Termin anfragen");
   await expect(page.locator("main")).toContainText(/antwortet bis (heute|morgen|[A-Z][a-z]\.,\s\d{1,2}\.\s\p{L}+\.?),\s\d{2}:\d{2}\sUhr/u);
   await expect(page.locator("main")).not.toContainText(/innerhalb von 12\sStunden/);
 });
@@ -160,7 +160,7 @@ test("cancel dialog for a booking days ahead says it is free now (N10)", async (
   await expect(dialog).toContainText("Die Stornierung ist jetzt noch kostenlos.");
   await expect(dialog).not.toContainText("In den ersten 15 Minuten");
   await dialog.getByRole("button", { name: "Kostenlos stornieren" }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Storniert.", { timeout: 15_000 });
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Storniert", { timeout: 15_000 });
   created.splice(created.findIndex((c) => c.id === id), 1);
 });
 

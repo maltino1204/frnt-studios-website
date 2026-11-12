@@ -148,11 +148,11 @@ test("an instant booking vibrates once on confirmation and once on cancellation"
     await page.getByRole("button", { name: /Zahlungspflichtig buchen/ }).filter({ visible: true }).first().click();
     await page.waitForURL(/\/buchung\/[0-9a-f-]{36}/, { timeout: 30_000 });
     bookingId = idFromPath(page.url());
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bestätigt.");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bestätigt");
     await expect.poll(() => page.evaluate(() => (window as unknown as { __vib: unknown[] }).__vib)).toContainEqual([12, 60, 14]);
     // A reload of the confirmation must not vibrate again.
     await page.reload();
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bestätigt.");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bestätigt");
     const successCount = await page.evaluate(() => (window as unknown as { __vib: unknown[] }).__vib.filter((p) => JSON.stringify(p) === "[12,60,14]").length);
     expect(successCount, "success haptic fires once per booking").toBe(1);
     expect(await cancelViaUi(page, bookingId)).toBe("cancelled");

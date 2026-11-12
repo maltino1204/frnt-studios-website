@@ -20,7 +20,8 @@ import { collectionLabel, itemCountLabel, SELECTION_WHY_HREF } from "./explore-c
  */
 export function CollectionView({ collection: c, notice }: { collection: ExploreCollectionDTO; notice?: ReactNode }) {
   const label = collectionLabel(c);
-  const title = /[.!?…]$/.test(c.title) ? c.title : `${c.title}.`;
+  // One-sentence headings end without a full stop (client decision 2026-11-12): the title shows as written.
+  const title = c.title;
   const crumbs = [
     { name: "Start", path: routes.home() },
     { name: "Entdecken", path: routes.explore() },

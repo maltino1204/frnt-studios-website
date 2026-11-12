@@ -54,7 +54,7 @@ export const CATEGORIES: SeedCategory[] = [
   {
     slug: "massage",
     name: "Massage",
-    tagline: "Klassisch, Aromaöl, Hot Stone.",
+    tagline: "Klassisch, Aromaöl, Hot Stone",
     description:
       "Wellnessmassagen von geprüften Profis – klassisch, mit Aromaöl, Hot Stone oder kurz für Rücken und Nacken. Liege, Öl und Tücher kommen mit.",
     seoTitle: "Wellnessmassage zu Hause buchen",
@@ -84,7 +84,7 @@ export const CATEGORIES: SeedCategory[] = [
   {
     slug: "manikuere",
     name: "Maniküre",
-    tagline: "Von klassisch mit Lack bis Gel.",
+    tagline: "Von klassisch mit Lack bis Gel",
     description: "Klassisch mit Lack, Shellac oder Gel-Modellage – von Profis mit Kurszertifikat. Ein Tisch mit gutem Licht genügt.",
     seoTitle: "Maniküre zu Hause buchen",
     seoDescription: "Maniküre, Shellac und Gelnägel bei dir zu Hause, im Hotel oder im Büro. Geprüfte Profis, Endpreis inkl. Anfahrt.",
@@ -106,7 +106,7 @@ export const CATEGORIES: SeedCategory[] = [
   {
     slug: "pedikuere",
     name: "Pediküre",
-    tagline: "Kosmetische Fußpflege im eigenen Sessel.",
+    tagline: "Kosmetische Fußpflege im eigenen Sessel",
     description: "Kosmetische Pediküre – klassisch, mit Shellac oder mit Fußmassage. Keine medizinische Fußpflege.",
     seoTitle: "Pediküre zu Hause buchen",
     seoDescription: "Kosmetische Pediküre mit oder ohne Shellac bei dir zu Hause – geprüfte Profis, Endpreis inkl. Anfahrt.",
@@ -125,7 +125,7 @@ export const CATEGORIES: SeedCategory[] = [
   {
     slug: "kosmetik",
     name: "Kosmetik",
-    tagline: "Gesichtsbehandlungen und Waxing.",
+    tagline: "Gesichtsbehandlungen und Waxing",
     description: "Gesichtsbehandlungen und Waxing von Profis mit Kosmetikausbildung – mit professionellen Produkten, an einem ruhigen Platz bei dir.",
     seoTitle: "Kosmetikbehandlung zu Hause buchen",
     seoDescription: "Gesichtsbehandlungen und Waxing bei dir zu Hause: geprüfte Profis mit Kosmetikausbildung, Endpreis inkl. Anfahrt.",
@@ -144,7 +144,7 @@ export const CATEGORIES: SeedCategory[] = [
   {
     slug: "make-up",
     name: "Make-up",
-    tagline: "Für Büro, Abend und Hochzeit.",
+    tagline: "Für Büro, Abend und Hochzeit",
     description: "Make-up für den Alltag, besondere Abende und deinen großen Tag – zu Hause oder im Hotel. Für Braut-Make-up gibt es eine eigene Probe.",
     seoTitle: "Make-up-Artist nach Hause buchen",
     seoDescription: "Tages-, Abend- und Braut-Make-up bei dir zu Hause oder im Hotel. Geprüfte Profis mit Portfolio, Endpreis inkl. Anfahrt.",
@@ -163,7 +163,7 @@ export const CATEGORIES: SeedCategory[] = [
   {
     slug: "haare-styling",
     name: "Haare & Styling",
-    tagline: "Föhnen, Schnitt, Hochsteckfrisur.",
+    tagline: "Föhnen, Schnitt, Hochsteckfrisur",
     description: "Föhnen, Haarschnitt und Hochsteckfrisur von Profis mit Meisterbrief oder Eintragung in die Handwerksrolle.",
     seoTitle: "Friseur nach Hause buchen",
     seoDescription: "Haarschnitt, Föhnen und Hochsteckfrisur bei dir zu Hause. Alle Profis mit Meisterbrief oder Eintragung in die Handwerksrolle.",
@@ -182,7 +182,7 @@ export const CATEGORIES: SeedCategory[] = [
   {
     slug: "brows-lashes",
     name: "Brows & Lashes",
-    tagline: "Lifting, Lamination, Verlängerung.",
+    tagline: "Lifting, Lamination, Verlängerung",
     description: "Augenbrauen und Wimpern von Profis mit Kurszertifikat. Einen Verträglichkeitstest stimmst du auf Wunsch vorab mit deinem Profi ab.",
     seoTitle: "Wimpern & Augenbrauen zu Hause buchen",
     seoDescription: "Wimpernlifting, Wimpernverlängerung und Brow Lamination bei dir zu Hause – geprüfte Profis mit Kurszertifikat.",

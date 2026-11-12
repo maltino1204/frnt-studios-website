@@ -117,13 +117,13 @@ test("short-notice booking is free to cancel within the 15-minute Bedenkzeit (R1
   await page.waitForURL(/\/buchung\/[0-9a-f-]{36}/, { timeout: 30_000 });
   const id = idFromPath(page.url());
   created.push({ id, as: USERS.customer });
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bestätigt.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bestätigt");
 
   await page.getByRole("button", { name: "Termin stornieren" }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toContainText(/In den ersten 15\s+Minuten nach der Buchung immer kostenlos stornierbar – noch bis \d{2}:\d{2}\s+Uhr/);
   await dialog.getByRole("button", { name: "Kostenlos stornieren" }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Storniert.", { timeout: 15_000 });
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Storniert", { timeout: 15_000 });
   await expect(page.locator("main")).toContainText("Es fallen keine Kosten an.");
   created.splice(created.findIndex((c) => c.id === id), 1);
 });
@@ -161,7 +161,7 @@ test("a declined request shows alternatives and a way onward (R8)", async ({ pag
   await page.context().clearCookies();
   await login(page, USERS.customer);
   await page.goto(`/buchung/${id}`);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Leider abgesagt.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Leider abgesagt");
   const alt = page.getByRole("region", { name: /Diese Profis haben Zeit|Andere Profis in deiner Nähe/ });
   await expect(alt).toBeVisible();
   const onward = alt.getByRole("link", { name: "Andere Profis finden" });

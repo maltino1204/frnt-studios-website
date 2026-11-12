@@ -222,7 +222,7 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
           </PanelCard>
 
           <PanelCard title="Stornobedingungen" bodyClassName="px-4 pt-3 pb-1 sm:px-5">
-            <p className="type-caption text-ink-muted">Bei der Buchung festgehalten.</p>
+            <p className="type-caption text-ink-muted">Bei der Buchung festgehalten</p>
             <ul className="flex flex-col divide-y divide-line">
               {ops.schedule.map((t, i) => (
                 <li key={i} className="flex flex-col gap-0.5 py-2.5">

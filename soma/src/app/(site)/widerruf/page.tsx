@@ -49,7 +49,7 @@ export default async function WiderrufPage() {
       overline="Rechtliches"
       crumb="Widerruf"
       path="/widerruf"
-      title={"Widerrufs\u00adbelehrung."}
+      title={"Widerrufs\u00adbelehrung"}
       lead={`Für Behandlungen, die Sie als Verbraucherin oder Verbraucher über ${BRAND_NAME} online buchen. Vertragspartner für die Behandlung ist der jeweilige Profi.`}
       sections={sections}
       placeholder

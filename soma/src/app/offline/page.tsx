@@ -11,7 +11,7 @@ export default function OfflinePage() {
       <Container width="reading" className="flex flex-col gap-6">
         <Wordmark />
         <span aria-hidden className="block h-0.5 w-6 bg-ink" />
-        <h1 className="type-display-m">Gerade keine Verbindung.</h1>
+        <h1 className="type-display-m">Gerade keine Verbindung</h1>
         <p className="type-body-l text-ink-muted">
           Deine Termine sind gespeichert. Sobald du wieder online bist, geht es hier weiter.
         </p>

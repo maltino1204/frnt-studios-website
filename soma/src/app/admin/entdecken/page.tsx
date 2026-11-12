@@ -48,7 +48,7 @@ export default async function AdminEntdeckenPage() {
         mit „Anzeige“ (UWG § 5a Abs. 4, DSA Art. 26).
       </Notice>
       {rows.length === 0 ? (
-        <EmptyState title="Noch keine Sammlungen." seed="entdecken-leer" action={<ButtonLink href={routes.admin.exploreNew()}>Sammlung anlegen</ButtonLink>}>
+        <EmptyState title="Noch keine Sammlungen" seed="entdecken-leer" action={<ButtonLink href={routes.admin.exploreNew()}>Sammlung anlegen</ButtonLink>}>
           Die erste Sammlung erscheint auf /entdecken, sobald sie aktiv ist.
         </EmptyState>
       ) : (

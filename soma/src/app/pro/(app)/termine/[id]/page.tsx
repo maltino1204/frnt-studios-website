@@ -88,7 +88,7 @@ export default async function ProBookingDetailPage({ params }: PageProps<"/pro/t
               {confirmedish ? (
                 <p className="type-caption text-ink-muted">{`Dein Anteil ist ${terms.payoutHoldHours}\u00a0Stunden nach dem Termin verfügbar, sofern kein Einspruch eingeht.`}</p>
               ) : b.status === "requested" ? (
-                <p className="type-caption text-ink-muted">Die Zahlung ist reserviert und wird erst nach dem Termin belastet.</p>
+                <p className="type-caption text-ink-muted">Die Zahlung ist reserviert und wird erst nach dem Termin belastet</p>
               ) : null}
             </div>
           </div>

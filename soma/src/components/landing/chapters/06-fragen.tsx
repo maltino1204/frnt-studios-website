@@ -22,7 +22,7 @@ export function FragenChapter({ items }: { items: FaqItem[] }) {
       <LpContainer className="lp-faq">
         <div className="lp-faq-aside">
           <Eyebrow nn="06">Fragen &amp; Antworten</Eyebrow>
-          <Clauses as="h2" id={titleId("fragen")} tabIndex={-1} className="mt-4 type-display-m text-ink outline-none" parts={["Antworten,", "bevor du fragst."]} />
+          <Clauses as="h2" id={titleId("fragen")} tabIndex={-1} className="mt-4 type-display-m text-ink outline-none" parts={["Antworten,", "bevor du fragst"]} />
         </div>
 
         <div className="lp-faq-list">

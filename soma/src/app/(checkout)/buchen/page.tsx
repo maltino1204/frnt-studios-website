@@ -54,7 +54,7 @@ export default async function BuchenPage({ searchParams }: { searchParams: Promi
   if (!angebot || !UUID.test(angebot) || !start || Number.isNaN(Date.parse(start))) {
     return (
       <Shell>
-        <NotFoundState title="Kein Termin ausgewählt." action={<ButtonLink href={routes.search()}>Termin finden</ButtonLink>}>
+        <NotFoundState title="Kein Termin ausgewählt" action={<ButtonLink href={routes.search()}>Termin finden</ButtonLink>}>
           Wähl zuerst einen Profi und eine freie Uhrzeit.
         </NotFoundState>
       </Shell>
@@ -66,7 +66,7 @@ export default async function BuchenPage({ searchParams }: { searchParams: Promi
   if (session && session.role !== "customer") {
     return (
       <Shell>
-        <NotFoundState title="Mit diesem Konto ist keine Buchung möglich." action={<ButtonLink href={routes.home()}>Zur Startseite</ButtonLink>}>
+        <NotFoundState title="Mit diesem Konto ist keine Buchung möglich" action={<ButtonLink href={routes.home()}>Zur Startseite</ButtonLink>}>
           Du bist mit einem Profi- oder Admin-Konto angemeldet. Buchungen sind nur mit einem Kundenkonto möglich.
         </NotFoundState>
       </Shell>
@@ -110,7 +110,7 @@ export default async function BuchenPage({ searchParams }: { searchParams: Promi
           <section className="mx-auto flex max-w-form flex-col gap-6 rounded-card bg-surface-raised p-6 shadow-float md:p-8">
             <div className="flex flex-col gap-3">
               <Overline>Deine Buchung</Overline>
-              <h1 className="type-display-s">Bitte prüf die Postleitzahl.</h1>
+              <h1 className="type-display-s">Bitte prüf die Postleitzahl</h1>
             </div>
             <CheckoutPlzForm angebot={angebot} start={startsAt} einladung={einladung} von={von} error={e.fieldErrors?.postalCode ?? e.message} initial={plz} />
           </section>
@@ -120,7 +120,7 @@ export default async function BuchenPage({ searchParams }: { searchParams: Promi
     if (isServiceError(e)) {
       return (
         <Shell>
-          <NotFoundState title="Dieses Angebot ist nicht mehr verfügbar." action={<ButtonLink href={routes.search({ plz })}>Andere Profis finden</ButtonLink>}>
+          <NotFoundState title="Dieses Angebot ist nicht mehr verfügbar" action={<ButtonLink href={routes.search({ plz })}>Andere Profis finden</ButtonLink>}>
             {/^Dieses Angebot ist nicht mehr verfügbar\.?$/.test(e.message) ? "Vielleicht hat der Profi es geändert. In der Suche findest du freie Termine in deiner Nähe." : e.message}
           </NotFoundState>
         </Shell>
@@ -140,7 +140,7 @@ export default async function BuchenPage({ searchParams }: { searchParams: Promi
     if (own) {
       return (
         <Shell>
-          <NotFoundState title="Diesen Termin hast du bereits." action={<ButtonLink href={routes.booking(own.id)}>Zur Buchung</ButtonLink>}>
+          <NotFoundState title="Diesen Termin hast du bereits" action={<ButtonLink href={routes.booking(own.id)}>Zur Buchung</ButtonLink>}>
             {`${own.serviceName} bei ${own.providerName} – ${own.statusLabel.toLowerCase()}.`}
           </NotFoundState>
         </Shell>
@@ -155,7 +155,7 @@ export default async function BuchenPage({ searchParams }: { searchParams: Promi
     return (
       <Shell>
         <section className="relative isolate flex max-w-reading flex-col items-start gap-5 overflow-clip rounded-card bg-surface-raised p-6 shadow-float md:p-8">
-          <h1 className="type-display-s">Dieser Termin ist nicht mehr frei.</h1>
+          <h1 className="type-display-s">Dieser Termin ist nicht mehr frei</h1>
           <p className="type-body-s text-ink-muted">
             {next.length
               ? `Jemand war schneller – oder der Zeitpunkt ist nicht mehr buchbar. Diese Zeiten sind bei ${quote.providerName} für ${quote.serviceName} noch frei:`

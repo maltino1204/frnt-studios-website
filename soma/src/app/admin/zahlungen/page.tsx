@@ -89,7 +89,7 @@ async function PaymentsView({ session, page, status, provider }: { session: S; p
         />
       </div>
       {list.items.length === 0 ? (
-        <EmptyState seed="zahlungen-leer" title="Keine Zahlungen.">{status || provider ? "Für diese Filter gibt es keine Zahlungen." : "Zahlungen entstehen mit jeder Buchung."}</EmptyState>
+        <EmptyState seed="zahlungen-leer" title="Keine Zahlungen">{status || provider ? "Für diese Filter gibt es keine Zahlungen." : "Zahlungen entstehen mit jeder Buchung."}</EmptyState>
       ) : (
         <div>
           <AdminTable label="Zahlungen" stickyHeader>
@@ -138,7 +138,7 @@ async function PaymentsView({ session, page, status, provider }: { session: S; p
 async function RefundsView({ session, page }: { session: S; page: number }) {
   const list = await listRefunds(session, { page, pageSize: 25 });
   if (list.items.length === 0) {
-    return <EmptyState seed="erstattungen-leer" title="Noch keine Erstattungen.">Erstattungen entstehen aus Buchungsdetails oder bei der Lösung eines Streitfalls.</EmptyState>;
+    return <EmptyState seed="erstattungen-leer" title="Noch keine Erstattungen">Erstattungen entstehen aus Buchungsdetails oder bei der Lösung eines Streitfalls.</EmptyState>;
   }
   return (
     <div>
@@ -202,7 +202,7 @@ async function PayoutsView({ session }: { session: S }) {
         actions={<CreatePayoutBatchButton eligibleCents={preview.totals.eligibleCents} eligibleCount={preview.totals.eligibleCount} providers={preview.totals.providers} holdHours={preview.holdHours} />}
       >
         {rows.length === 0 ? (
-          <SectionEmpty seed="auszahlungen-alles" title="Alles ausgezahlt.">
+          <SectionEmpty seed="auszahlungen-alles" title="Alles ausgezahlt">
             Derzeit gibt es keine offenen Profi-Anteile.
           </SectionEmpty>
         ) : (
@@ -241,7 +241,7 @@ async function PayoutsView({ session }: { session: S }) {
 
       <AdminSection id="payouts" title="Auszahlungen" description="Neueste zuerst.">
         {payouts.length === 0 ? (
-          <SectionEmpty seed="auszahlungen-leer" title="Noch keine Auszahlungen." />
+          <SectionEmpty seed="auszahlungen-leer" title="Noch keine Auszahlungen" />
         ) : (
           <AdminTable label="Auszahlungen" stickyHeader>
             <thead>

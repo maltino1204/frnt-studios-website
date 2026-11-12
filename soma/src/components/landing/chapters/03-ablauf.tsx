@@ -42,9 +42,9 @@ const NBSP = "\u00a0";
 function trustPoints(freeHours: number | null) {
   const storno = freeHours == null ? "Stornofrist" : freeHours > 0 ? `Kostenlos stornierbar bis ${freeHours}${NBSP}Std. vorher` : "Kostenlos stornierbar bis zum Termin";
   return [
-    { title: "Endpreis", line: "Inklusive Anfahrt, bevor du buchst." },
-    { title: "Start-Code", line: "Vier Ziffern, mit denen dein Termin beginnt." },
-    { title: storno, line: "Mit Datum und Uhrzeit, nicht im Kleingedruckten." },
+    { title: "Endpreis", line: "Inklusive Anfahrt, bevor du buchst" },
+    { title: "Start-Code", line: "Vier Ziffern, mit denen dein Termin beginnt" },
+    { title: storno, line: "Mit Datum und Uhrzeit, nicht im Kleingedruckten" },
   ];
 }
 

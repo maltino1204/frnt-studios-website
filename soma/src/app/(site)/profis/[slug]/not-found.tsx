@@ -8,7 +8,7 @@ export default function ProfilNotFound() {
     <div>
       <Container width="content" className="py-16 lg:py-24">
         <NotFoundState
-          title="Dieses Profil ist nicht verfügbar."
+          title="Dieses Profil ist nicht verfügbar"
           action={<ButtonLink href={routes.search()}>Andere Profis finden</ButtonLink>}
         >
           Dieses Profil ist auf SOMA gerade nicht buchbar oder der Link ist nicht mehr gültig.

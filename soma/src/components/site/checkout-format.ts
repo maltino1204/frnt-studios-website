@@ -210,7 +210,7 @@ export function tierFeeText(t: { feePercent: number; travelFeeRetained?: boolean
 /** The free 15-minute window after booking ("Bedenkzeit"), or null when the policy has none. */
 export function graceSentence(policy: Pick<CancellationPolicyDTO, "graceMinutes"> | null | undefined): string | null {
   const m = policy?.graceMinutes ?? 0;
-  return m > 0 ? `In den ersten ${m}${NBSP}Minuten nach der Buchung immer kostenlos stornierbar.` : null;
+  return m > 0 ? `In den ersten ${m}${NBSP}Minuten nach der Buchung immer kostenlos stornierbar` : null;
 }
 
 /**

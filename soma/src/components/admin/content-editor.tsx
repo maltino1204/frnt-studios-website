@@ -153,7 +153,7 @@ export function ContentEditor({ blockKey, value: initial, previewHref }: { block
             Änderungen verwerfen
           </Button>
         ) : (
-          <span className="type-caption text-ink-muted">Keine ungespeicherten Änderungen.</span>
+          <span className="type-caption text-ink-muted">Keine ungespeicherten Änderungen</span>
         )}
       </div>
     </form>

@@ -64,7 +64,7 @@ export function HeroChapter({
               <span className="lp-hero-tagline block type-display-xl type-accent text-ink">
                 <TaglineLines />
               </span>{" "}
-              <span className="mt-5 block max-w-[30ch] type-heading-l text-ink lg:mt-7">Beauty &amp; Wellness bei dir zu Hause, im Hotel oder im Büro.</span>
+              <span className="mt-5 block max-w-[30ch] type-heading-l text-ink lg:mt-7">Beauty &amp; Wellness bei dir zu Hause, im Hotel oder im Büro</span>
             </h1>
           </div>
           {/* inside its error boundary, with the static „Zu Hause“ figure as the fallback (audit-4 R4-1) */}

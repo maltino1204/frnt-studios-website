@@ -124,7 +124,7 @@ test.describe("IDOR on booking pages", () => {
 
     const b = await asUser(browser, testInfo, USERS.otherCustomer);
     await b.page.goto(`/buchung/${id}`);
-    await expect(b.page.getByRole("heading", { name: "Diese Buchung finden wir nicht." })).toBeVisible();
+    await expect(b.page.getByRole("heading", { name: "Diese Buchung finden wir nicht" })).toBeVisible();
     const text = await b.page.locator("main").innerText();
     expect(text).not.toContain(CUSTOMER_HOME_STREET);
     expect(text).not.toContain("Friedrichstraße");

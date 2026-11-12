@@ -391,12 +391,12 @@ export function CheckoutForm(props: CheckoutFormProps) {
 
   const cancellationLines = (
     <div className="flex flex-col gap-2">
-      {isRequest ? <CheckLine>{`Bis zur Zusage von ${provider.name} jederzeit kostenlos stornierbar.`}</CheckLine> : null}
-      {freeNow && freeUntil ? <CheckLine>{`Kostenlos stornierbar bis ${deadlineText(freeUntil)}.`}</CheckLine> : null}
+      {isRequest ? <CheckLine>{`Bis zur Zusage von ${provider.name} jederzeit kostenlos stornierbar`}</CheckLine> : null}
+      {freeNow && freeUntil ? <CheckLine>{`Kostenlos stornierbar bis ${deadlineText(freeUntil)}`}</CheckLine> : null}
       {grace ? <CheckLine>{grace}</CheckLine> : null}
       {!freeNow ? (
         <p className="type-caption text-ink">
-          {grace ? "Danach gelten für diesen kurzfristigen Termin bereits Stornogebühren." : "Für diesen kurzfristigen Termin gelten bereits Stornogebühren."}
+          {grace ? "Danach gelten für diesen kurzfristigen Termin bereits Stornogebühren" : "Für diesen kurzfristigen Termin gelten bereits Stornogebühren"}
         </p>
       ) : null}
     </div>
@@ -407,7 +407,7 @@ export function CheckoutForm(props: CheckoutFormProps) {
       <div className="flex min-w-0 flex-col gap-4 md:gap-5 lg:col-span-7">
         <div className="flex flex-col gap-3 pb-2">
           <Overline>{isRequest ? "Deine Anfrage" : "Deine Buchung"}</Overline>
-          <h1 className="type-display-s">{isRequest ? "Termin anfragen." : "Termin buchen."}</h1>
+          <h1 className="type-display-s">{isRequest ? "Termin anfragen" : "Termin buchen"}</h1>
           <p className="max-w-reading type-body-s text-ink-muted">
             {isRequest ? requestIntro(provider.name, quote) : "Prüf deine Angaben. Der Termin ist sofort bestätigt."}
           </p>
@@ -416,7 +416,7 @@ export function CheckoutForm(props: CheckoutFormProps) {
 
         {taken ? (
           <section aria-live="assertive" className="relative isolate flex flex-col gap-4 overflow-clip rounded-card bg-surface-raised p-5 shadow-float ring-1 ring-warning/20 ring-inset md:p-7">
-            <h2 className="type-display-s">Dieser Termin wurde gerade vergeben.</h2>
+            <h2 className="type-display-s">Dieser Termin wurde gerade vergeben</h2>
             <p className="type-body-s text-ink-muted">
               {taken.length
                 ? `Jemand war einen Moment schneller. Diese Zeiten sind bei ${provider.name} noch frei – deine Angaben bleiben erhalten:`
@@ -604,7 +604,7 @@ export function CheckoutForm(props: CheckoutFormProps) {
           />
           {isMassage ? (
             <Checkbox
-              label="Platz für eine Massageliege (ca. 2 × 3 m) ist vorhanden."
+              label="Platz für eine Massageliege (ca. 2 × 3 m) ist vorhanden"
               description={`${provider.name} bringt Liege, Tücher und Öle mit.`}
               checked={addr.table}
               onChange={(e) => set("table", e.target.checked)}
@@ -729,7 +729,7 @@ export function CheckoutForm(props: CheckoutFormProps) {
               ) : (
                 <div key="login" className="flex animate-fade-in flex-col gap-4">
                   {existingEmail ? (
-                    <Notice kind="info" title="Du hast schon ein Konto.">
+                    <Notice kind="info" title="Du hast schon ein Konto">
                       {`Mit ${existingEmail} gibt es bereits ein Kundenkonto. Bitte melde dich an – deine Auswahl bleibt erhalten.`}
                     </Notice>
                   ) : null}
@@ -867,7 +867,7 @@ export function CheckoutForm(props: CheckoutFormProps) {
                       {l}
                     </li>
                   ))}
-                  <li className="type-caption text-ink-muted">{`Sagt ${provider.name} ab, entstehen dir keine Kosten.`}</li>
+                  <li className="type-caption text-ink-muted">{`Sagt ${provider.name} ab, entstehen dir keine Kosten`}</li>
                 </ul>
               </details>
             </div>

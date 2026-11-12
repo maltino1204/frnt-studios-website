@@ -2,6 +2,7 @@
 
 *Brand Strategist · phase B1 · 1 Nov 2026 · v1.0 · for `docs/landing/BRIEF.md` sections 01–10*
 *v2.0 · 2 Nov 2026 · Kundenentscheidung 2026-11-02: Landing gestrafft (seven chapters; see below)*
+*v2.1 · 12 Nov 2026 · Kundenentscheidung 2026-11-12: Unslop-Pass (headline punctuation, sentence-case eyebrows; see below)*
 *Voice and typography: `brand/BRAND_VOICE.md`. Strategy: `brand/BRAND_STRATEGY.md`.*
 
 > **Kundenentscheidung 2026-11-02: Landing gestrafft.** The client wrote: „die landingpage wirkt etwas überladen, du kannst sie etwas aufräumen.“ The Lead cut the page from ten chapters to seven (`docs/landing/LANDING_DESIGN_SPEC.md`, „v2 structure“). The copy is shorter: sentences are cut, the type is not shrunk.
@@ -29,6 +30,8 @@
 > The hero's image descriptions follow („am Vormittag“, „am Nachmittag“; no lit skyline), as does the 05 band photo's („am Vormittag“). The other evening words on the page are not about light and stay: „Abends 17–22“ is a search window, and „Für Büro, Abend und Hochzeit.“ names occasions.
 >
 > **Removed from the page:** 02 Idee, 05 Dein Ort, 07 Deine Buchung. Their copy below is marked „entfernt (v2)“; it is not retired and may be reused on other pages with the Strategist's sign-off.
+
+> **Kundenentscheidung 2026-11-12: Unslop-Pass (v2.1).** Headings, labels, buttons and captions that are one sentence end **without** a full stop: „Wer bei dir klingelt“, „Antworten, *bevor du fragst*“, the German H1, the category tile lines and the trust-row lines. Headlines of two or more short sentences keep theirs („Your body. Your place.“, „Drei Schritte. Kein Weg.“, „{Sieben} Behandlungen. Ein Ort: deiner.“, „Dein Können. Deine Preise. Deine Zeiten.“). Paragraphs keep their full stops. Eyebrows and Ortszeilen are set in sentence case (no capitals, no wide tracking). Copy marked „entfernt (v2)“ follows the same rule when it is reused. Rules: `brand/BRAND_VOICE.md` § 4.
 
 **How to read this deck.**
 - Copy is German, addressed with *du*, and contains real NBSP (U+00A0).
@@ -80,7 +83,7 @@
 |---|---|
 | Eyebrow | Zu Hause · Hotel · Büro |
 | Display line (`lang="en"`) | **Your body. Your place.** |
-| H1 (German, visible) | Beauty & Wellness bei dir zu Hause, im Hotel oder im Büro. |
+| H1 (German, visible) | Beauty & Wellness bei dir zu Hause, im Hotel oder im Büro |
 | Lead (v2: one sentence) | Geprüfte Profis für {Massage, Nägel, Kosmetik, Haare und Make-up} kommen zu dir. *(v1 added: „Du siehst echte freie Termine – mit Endpreis inklusive Anfahrt.“ The trust row right under the entry says „Endpreis inkl. Anfahrt“, and the search shows only real free slots.)* |
 | Primary CTA (entry submit) | **Freie Termine finden** → `/suche?…` |
 | Secondary CTA | **So funktioniert’s** → `#so-funktionierts` |
@@ -117,7 +120,7 @@ If the hero interaction switches between places, use these lines. They exist in 
 | **A (recommended)** | **Your body. Your place.** + German H1 above | Default | The brand's primary line; the German H1 carries meaning and SEO |
 | B | **Du bleibst. Dein Profi kommt.** | A/B test, or if English in the hero underperforms | Explains the model in five words; the tagline then moves to section 10 |
 | C | **Beauty & Wellness. Bei dir.** | Paid traffic, SEO-heavy variants | The most literal; the least distinctive |
-| D | **Nach der Massage: schon zu Hause.** | Massage-led campaign landings only | Category-specific; not for the generic home |
+| D | **Nach der Massage: schon zu Hause** | Massage-led campaign landings only | Category-specific; not for the generic home |
 
 ---
 
@@ -139,13 +142,13 @@ If the hero interaction switches between places, use these lines. They exist in 
 
 | Tile | Line | Price chip (data only) | CTA → route |
 |---|---|---|---|
-| Massage | Klassisch, Aromaöl, Hot Stone. | ab {45 €} | Massage entdecken → `/behandlungen/massage` |
-| Maniküre | Von klassisch mit Lack bis Gel. | ab {30 €} | Maniküre entdecken → `/behandlungen/manikuere` |
-| Pediküre | Kosmetische Fußpflege im eigenen Sessel. | ab {45 €} | Pediküre entdecken → `/behandlungen/pedikuere` |
-| Kosmetik | Gesichtsbehandlungen und Waxing. | ab {40 €} | Kosmetik entdecken → `/behandlungen/kosmetik` |
-| Haare & Styling | Föhnen, Schnitt, Hochsteckfrisur. | ab {30 €} | Haare & Styling entdecken → `/behandlungen/haare-styling` |
-| Brows & Lashes | Lifting, Lamination, Verlängerung. | ab {25 €} | Brows & Lashes entdecken → `/behandlungen/brows-lashes` |
-| Make-up | Für Büro, Abend und Hochzeit. | ab {50 €} | Make-up entdecken → `/behandlungen/make-up` |
+| Massage | Klassisch, Aromaöl, Hot Stone | ab {45 €} | Massage entdecken → `/behandlungen/massage` |
+| Maniküre | Von klassisch mit Lack bis Gel | ab {30 €} | Maniküre entdecken → `/behandlungen/manikuere` |
+| Pediküre | Kosmetische Fußpflege im eigenen Sessel | ab {45 €} | Pediküre entdecken → `/behandlungen/pedikuere` |
+| Kosmetik | Gesichtsbehandlungen und Waxing | ab {40 €} | Kosmetik entdecken → `/behandlungen/kosmetik` |
+| Haare & Styling | Föhnen, Schnitt, Hochsteckfrisur | ab {30 €} | Haare & Styling entdecken → `/behandlungen/haare-styling` |
+| Brows & Lashes | Lifting, Lamination, Verlängerung | ab {25 €} | Brows & Lashes entdecken → `/behandlungen/brows-lashes` |
+| Make-up | Für Büro, Abend und Hochzeit | ab {50 €} | Make-up entdecken → `/behandlungen/make-up` |
 
 **Prices.** Prices are "ab" (from) without travel and come from `getPriceFloors()`. Hide the chip when there is no floor. The values shown are seed hints, not facts. In an expanded tile or on hover, list up to three service names from the catalogue.
 
@@ -180,9 +183,9 @@ If the hero interaction switches between places, use these lines. They exist in 
 
   | Title | Line |
   |---|---|
-  | Endpreis | Inklusive Anfahrt, bevor du buchst. |
-  | Start-Code | Vier Ziffern, mit denen dein Termin beginnt. |
-  | Kostenlos stornierbar bis {24 Std.} vorher *(from `terms.cancellationPolicy`; „Kostenlos stornierbar bis zum Termin“ with a 0 h window; „Stornofrist“ without a free window)* | Mit Datum und Uhrzeit, nicht im Kleingedruckten. |
+  | Endpreis | Inklusive Anfahrt, bevor du buchst |
+  | Start-Code | Vier Ziffern, mit denen dein Termin beginnt |
+  | Kostenlos stornierbar bis {24 Std.} vorher *(from `terms.cancellationPolicy`; „Kostenlos stornierbar bis zum Termin“ with a 0 h window; „Stornofrist“ without a free window)* | Mit Datum und Uhrzeit, nicht im Kleingedruckten |
 - **CTA:** Freie Termine finden → `#termin`.
 
 ---
@@ -218,14 +221,14 @@ If the hero interaction switches between places, use these lines. They exist in 
 | Element | Copy |
 |---|---|
 | Eyebrow | Die Profis |
-| Headline | **Wer bei dir klingelt.** |
+| Headline | **Wer bei dir klingelt** |
 | Supporting (v2) | Geprüft, bevor sie buchbar sind – bewertet nur von Menschen, die wirklich gebucht haben. *(v1 began with „Selbstständige Profis mit eigener Handschrift.“)* |
 | Card (data only) | {Anna K.} · {Massage, Kosmetik} · ★ {4,9} ({87}), shown only when reviews exist · „Verifiziert“ only from approved documents · CTA **Profil ansehen** → `/profis/{slug}` |
 | Demo label (`DEMO_MODE`) | Demo-Profil · Foto KI-generiert |
 | Secondary link | *(v1: Selbst Profi? → `#fuer-profis`; v2: none, the chapter foot's „Weiter: Für Profis“ goes there)* |
 
 **Fallback when no verified Profis are available** (a non-specific presentation without faces):
-- Headline: **Wer bei dir klingelt.**
+- Headline: **Wer bei dir klingelt**
 - Body (v2): „Wer auf SOMA buchbar ist, hat Ausweis, Gewerbeanmeldung, Berufshaftpflicht und je nach Kategorie eine Qualifikation nachgewiesen.“ *(v1 began with „Auf SOMA arbeiten selbstständige Profis – mit eigenen Preisen, eigenen Zeiten und eigenem Stil.“)*
 - CTA: **Freie Termine finden**.
 
@@ -295,7 +298,7 @@ If the hero interaction switches between places, use these lines. They exist in 
 | Element | Copy |
 |---|---|
 | Eyebrow | Fragen & Antworten |
-| Headline | **Antworten,** *Accent clause:* bevor du fragst. |
+| Headline | **Antworten,** *Accent clause:* bevor du fragst |
 | Trust strip | *(v1: Verifizierte Profis · Endpreis inkl. Anfahrt · Bezahlt nur über SOMA · SOMA-Garantie: Problem melden bis {48} Std. nach dem Termin; v2: none)* |
 | Link (v2) | **Alle Fragen** → `/hilfe` *(v1: Alle Fragen und Antworten → `/hilfe` · Stornobedingungen → `/stornierung`; „Stornierung“ stays in the footer)* |
 

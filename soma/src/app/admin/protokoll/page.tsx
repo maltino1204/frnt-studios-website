@@ -138,7 +138,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
         </FilterForm>
 
         {list.items.length === 0 ? (
-          <EmptyState seed="protokoll-leer" title="Keine Einträge.">{active ? "Für diese Filter gibt es keine Einträge." : "Sobald Admins etwas ändern, erscheint es hier."}</EmptyState>
+          <EmptyState seed="protokoll-leer" title="Keine Einträge">{active ? "Für diese Filter gibt es keine Einträge." : "Sobald Admins etwas ändern, erscheint es hier."}</EmptyState>
         ) : (
           <div>
             <AdminTable label="Protokoll" stickyHeader>

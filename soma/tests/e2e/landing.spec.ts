@@ -47,7 +47,7 @@ test("one h1 with the tagline and the German line; no <em> in h1/h2; the tagline
   await expect(h1).toHaveCount(1);
   await expect(h1).toContainText("Your body.");
   await expect(h1).toContainText("Your place.");
-  await expect(h1).toContainText("Beauty & Wellness bei dir zu Hause, im Hotel oder im Büro.");
+  await expect(h1).toContainText("Beauty & Wellness bei dir zu Hause, im Hotel oder im Büro");
   await expect(h1.locator('[lang="en"]')).toHaveCount(2);
   expect(await page.locator("h1 em, h2 em").count()).toBe(0);
   // Logical hierarchy: no h3 before the first h2, no h4+ on the landing.

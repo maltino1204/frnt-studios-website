@@ -25,7 +25,7 @@ export function ProfisChapter({ providers }: { providers: DiscoveryProviderDTO[]
   const header = (
     <div className="max-w-[40rem]">
       <Eyebrow nn="04">Die Profis</Eyebrow>
-      <Clauses as="h2" id={titleId("profis")} tabIndex={-1} className="mt-4 type-display-m text-ink outline-none" parts={["Wer bei dir klingelt."]} />
+      <Clauses as="h2" id={titleId("profis")} tabIndex={-1} className="mt-4 type-display-m text-ink outline-none" parts={["Wer bei dir klingelt"]} />
       {enough ? (
         <p className="mt-6 max-w-[44ch] type-body-l text-ink-muted">Geprüft, bevor sie buchbar sind – bewertet nur von Menschen, die wirklich gebucht haben.</p>
       ) : null}

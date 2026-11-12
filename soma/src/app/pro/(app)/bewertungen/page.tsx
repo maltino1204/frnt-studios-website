@@ -97,7 +97,7 @@ export default async function ProReviewsPage({ searchParams }: PageProps<"/pro/b
         </ul>
       ) : (
         <div className="rounded-card bg-surface-raised px-5 shadow-raised">
-          <EmptyState className="py-6!" seed="pro-bewertungen" title="Noch keine Bewertungen.">
+          <EmptyState className="py-6!" seed="pro-bewertungen" title="Noch keine Bewertungen">
             Nach jedem abgeschlossenen Termin bitten wir die Kundschaft um eine Bewertung. Ab drei Bewertungen erscheint dein Schnitt im Profil.
           </EmptyState>
         </div>

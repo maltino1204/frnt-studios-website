@@ -193,7 +193,7 @@ export default async function ForProsPage() {
       <Section>
         <Container className="flex flex-col gap-10 md:gap-12">
           <Reveal>
-            <SectionHeader overline="Was du bekommst" title={<>Mehr Zeit für die Arbeit, weniger fürs Drumherum.</>} />
+            <SectionHeader overline="Was du bekommst" title={<>Mehr Zeit für die Arbeit, weniger fürs Drumherum</>} />
           </Reveal>
           <Reveal as="ul" stagger className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
             {benefits.map((b) => (
@@ -253,7 +253,7 @@ export default async function ForProsPage() {
       <Section id="so-funktionierts" className="scroll-mt-(--header-height) pt-0">
         <Container className="flex flex-col gap-10 md:gap-12">
           <Reveal>
-            <SectionHeader overline="So funktioniert’s" title={<>In vier Schritten startklar.</>} />
+            <SectionHeader overline="So funktioniert’s" title={<>In vier Schritten startklar</>} />
           </Reveal>
           <Reveal as="ol" stagger className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-5">
             {steps.map((s) => (
@@ -278,7 +278,7 @@ export default async function ForProsPage() {
             <SectionHeader
               size="m"
               overline="Voraussetzungen"
-              title={<>Was du mitbringst.</>}
+              title={<>Was du mitbringst</>}
               lead="Du arbeitest in privaten Wohnungen, Hotels und Büros. Deshalb prüfen wir jedes Profil, bevor es sichtbar wird."
             />
           </Reveal>
@@ -360,7 +360,7 @@ export default async function ForProsPage() {
             <Reveal className="flex flex-col gap-5 lg:col-span-5">
               <Overline>Nachfrage</Overline>
               <h2 id="nachfrage-titel" className="type-display-l">
-                Gesucht wird schon.
+                Gesucht wird schon
               </h2>
               <p className="max-w-reading type-body-l text-ink-muted">
                 {`${n(totalSearches)} Suchen nach Behandlungen in den letzten ${demand.days} Tagen. Auf der Warteliste stehen Menschen, die in ihrer Nähe noch niemanden gefunden haben.`}
@@ -434,7 +434,7 @@ export default async function ForProsPage() {
       <Section id="faq" className="pt-0">
         <Container className="grid gap-10 lg:grid-cols-12 lg:gap-6">
           <Reveal className="lg:col-span-4">
-            <SectionHeader size="m" overline="Fragen" title="Gut zu wissen." />
+            <SectionHeader size="m" overline="Fragen" title="Gut zu wissen" />
           </Reveal>
           <Reveal className="lg:col-span-7 lg:col-start-6">
             <FaqList items={faq} />
@@ -449,7 +449,7 @@ export default async function ForProsPage() {
             <div className="flex max-w-reading flex-col gap-4">
               <Overline>Registrierung</Overline>
               <h2 className="type-display-l">
-                Schritt für Schritt startklar.
+                Schritt für Schritt startklar
               </h2>
               <p className="type-body-l text-ink-muted">Konto anlegen, Profil einrichten, Dokumente hochladen. Wir melden uns, sobald du freigeschaltet bist.</p>
             </div>

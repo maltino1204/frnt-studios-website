@@ -17,7 +17,7 @@ export default function SiteError({ error, retry }: { error: unknown; retry: () 
       <div role="alert" className="flex max-w-[36rem] flex-col gap-6">
         <EmptyArt seed="fehler" tone="massage" />
         <h1 className="type-display-l">
-          Das hat nicht geklappt.
+          Das hat nicht geklappt
         </h1>
         <p className="type-body-l text-ink-muted">
           Beim Laden dieser Seite ist ein Fehler aufgetreten. Bitte versuch es noch einmal. Bleibt der Fehler, schreib uns an{" "}

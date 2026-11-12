@@ -57,7 +57,7 @@ function heroCopy(b: CustomerBookingDTO): { title: string; body: string } {
   const when = `${nbspDate(formatDay(b.startsAt))} um ${formatTime(b.startsAt)}${NBSP}Uhr`;
   switch (b.status) {
     case "confirmed":
-      return { title: "Bestätigt.", body: `${first} kommt am ${when} zu dir.` };
+      return { title: "Bestätigt", body: `${first} kommt am ${when} zu dir.` };
     case "requested":
       return {
         title: `Angefragt – Antwort bis ${respondByText(b.respondBy).replace(/[\s\u00a0]Uhr$/, "")}`,
@@ -66,17 +66,17 @@ function heroCopy(b: CustomerBookingDTO): { title: string; body: string } {
     case "pending_payment":
       return b.canPay
         ? {
-            title: "Zahlung ausstehend.",
+            title: "Zahlung ausstehend",
             body: `Der Termin ist bis ${b.holdExpiresAt ? `${formatTime(b.holdExpiresAt)}${NBSP}Uhr` : "in Kürze"} für dich reserviert. Schließ die Zahlung ab, um ihn zu sichern.`,
           }
-        : { title: "Reservierung abgelaufen.", body: "Die Zahlung wurde nicht rechtzeitig abgeschlossen. Es wurde nichts belastet." };
+        : { title: "Reservierung abgelaufen", body: "Die Zahlung wurde nicht rechtzeitig abgeschlossen. Es wurde nichts belastet." };
     case "in_progress":
-      return { title: "Die Behandlung läuft.", body: `${first} ist bei dir. Wir wünschen dir eine schöne Behandlung.` };
+      return { title: "Die Behandlung läuft", body: `${first} ist bei dir. Wir wünschen dir eine schöne Behandlung.` };
     case "completed":
-      return { title: "Abgeschlossen.", body: `Dein Termin bei ${first} am ${nbspDate(formatDateLong(b.startsAt))} ist abgeschlossen.` };
+      return { title: "Abgeschlossen", body: `Dein Termin bei ${first} am ${nbspDate(formatDateLong(b.startsAt))} ist abgeschlossen.` };
     case "cancelled":
       return {
-        title: "Storniert.",
+        title: "Storniert",
         body:
           b.cancelledBy === "provider"
             ? `${first} musste den Termin leider absagen. Dir entstehen keine Kosten.`
@@ -85,11 +85,11 @@ function heroCopy(b: CustomerBookingDTO): { title: string; body: string } {
               : "Der Termin wurde storniert. Es fallen keine Kosten an.",
       };
     case "declined":
-      return { title: "Leider abgesagt.", body: `${first} kann diesen Termin nicht wahrnehmen. Es wurde nichts belastet.` };
+      return { title: "Leider abgesagt", body: `${first} kann diesen Termin nicht wahrnehmen. Es wurde nichts belastet.` };
     case "expired":
-      return { title: "Abgelaufen.", body: b.confirmedAt ? "Diese Buchung ist abgelaufen." : "Die Anfrage wurde nicht rechtzeitig bestätigt. Es wurde nichts belastet." };
+      return { title: "Abgelaufen", body: b.confirmedAt ? "Diese Buchung ist abgelaufen." : "Die Anfrage wurde nicht rechtzeitig bestätigt. Es wurde nichts belastet." };
     case "no_show":
-      return { title: "Nicht angetroffen.", body: `${first} hat dich zum vereinbarten Termin nicht angetroffen. Es gilt die volle Stornogebühr.` };
+      return { title: "Nicht angetroffen", body: `${first} hat dich zum vereinbarten Termin nicht angetroffen. Es gilt die volle Stornogebühr.` };
   }
 }
 
@@ -119,7 +119,7 @@ function StartCodeCard({ b }: { b: CustomerBookingDTO }) {
         <p id="startcode" className="type-overline text-ink-muted">
           Dein Start-Code
         </p>
-        <CheckLine>{b.startedAt ? `Code bestätigt um ${formatTime(b.startedAt)}${NBSP}Uhr.` : "Code bestätigt."}</CheckLine>
+        <CheckLine>{b.startedAt ? `Code bestätigt um ${formatTime(b.startedAt)}${NBSP}Uhr` : "Code bestätigt"}</CheckLine>
       </GlassPanel>
     );
   }
@@ -321,7 +321,7 @@ export default async function BuchungPage({ params, searchParams }: PageProps<"/
         </section>
 
         {newAccount ? (
-          <Notice kind="info" title="Dein Kundenkonto ist angelegt.">
+          <Notice kind="info" title="Dein Kundenkonto ist angelegt">
             {`Wir haben dir eine E-Mail geschickt, um ein Passwort festzulegen. Bis dahin bleibst du auf diesem Gerät angemeldet und findest die Buchung unter „Meine Termine“.`}
           </Notice>
         ) : null}
@@ -495,9 +495,9 @@ export default async function BuchungPage({ params, searchParams }: PageProps<"/
                   Stornierung
                 </h2>
                 {b.status === "requested" ? (
-                  <CheckLine>Bis zur Zusage jederzeit kostenlos zurückziehbar.</CheckLine>
+                  <CheckLine>Bis zur Zusage jederzeit kostenlos zurückziehbar</CheckLine>
                 ) : freeNow && freeUntil ? (
-                  <CheckLine>{`Kostenlos stornierbar bis ${deadlineText(freeUntil)}.`}</CheckLine>
+                  <CheckLine>{`Kostenlos stornierbar bis ${deadlineText(freeUntil)}`}</CheckLine>
                 ) : null}
                 {inGrace ? <p className="type-caption text-ink-muted">{`In den ersten ${graceMinutes}${NBSP}Minuten nach der Buchung immer kostenlos stornierbar.`}</p> : null}
                 {schedule.length ? (

@@ -119,7 +119,7 @@ export default async function KontoPage() {
           </Link>
         ) : (
           <div className="rounded-card bg-surface-raised px-5 shadow-raised md:px-7">
-            <EmptyState title="Noch keine Termine." seed="konto-termine" action={<ButtonLink href={routes.explore()}>Behandlungen entdecken</ButtonLink>} className="py-7">
+            <EmptyState title="Noch keine Termine" seed="konto-termine" action={<ButtonLink href={routes.explore()}>Behandlungen entdecken</ButtonLink>} className="py-7">
               Wenn du buchst, findest du hier Zeit, Ort, Start-Code und Stornofrist.
             </EmptyState>
           </div>
@@ -169,7 +169,7 @@ export default async function KontoPage() {
               <Icon icon={Wallet} size={18} />
             </span>
           </div>
-          <p className="type-caption text-ink-muted">Wird dir bei der nächsten Buchung automatisch angeboten.</p>
+          <p className="type-caption text-ink-muted">Wird dir bei der nächsten Buchung automatisch angeboten</p>
         </section>
         <section aria-labelledby="empfehlen" className="relative isolate flex flex-col justify-between gap-5 overflow-clip rounded-card bg-surface-raised p-5 shadow-raised md:p-6">
           <div className="flex flex-col gap-1.5">
@@ -177,7 +177,7 @@ export default async function KontoPage() {
               Freunde einladen
             </h2>
             <p className="type-heading-m text-balance">
-              {referral ? `${formatPrice(referral.rewardCents)} für dich, ${formatPrice(referral.welcomeCents)} für deine Freunde.` : "Lade Freunde zu SOMA ein."}
+              {referral ? `${formatPrice(referral.rewardCents)} für dich, ${formatPrice(referral.welcomeCents)} für deine Freunde` : "Lade Freunde zu SOMA ein"}
             </p>
           </div>
           <ButtonLink href={routes.account.credits()} variant="secondary" size="s" className="self-start" iconRight={<Icon icon={ArrowRight} />}>

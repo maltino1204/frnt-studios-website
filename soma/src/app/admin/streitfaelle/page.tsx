@@ -45,7 +45,7 @@ export default async function DisputesPage({ searchParams }: { searchParams: Pro
         />
 
         {all.length === 0 ? (
-          <EmptyState seed="streitfaelle-leer" title="Keine Streitfälle.">
+          <EmptyState seed="streitfaelle-leer" title="Keine Streitfälle">
             Kundschaft und Profis können innerhalb von 48 Stunden nach einem Termin einen Streitfall eröffnen.
           </EmptyState>
         ) : (

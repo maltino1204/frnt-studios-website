@@ -38,7 +38,7 @@ test.describe("public /entdecken", () => {
   test("shows the editorial collections with their label, the city switch and new Profis, and no slot claims", async ({ page }, testInfo) => {
     const errors = hydrationErrors(page);
     await page.goto("/entdecken");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Ideen für deinen nächsten Termin\./);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Ideen für deinen nächsten Termin$/);
 
     // „Entdecken“ is the first site link and marked current
     if (testInfo.project.name === "desktop") {
@@ -91,7 +91,7 @@ test.describe("public /entdecken", () => {
     await page.goto("/entdecken");
     await page.getByRole("list", { name: "Von SOMA ausgewählt" }).getByRole("link", { name: /Massage im Hotel/ }).click();
     await expect(page).toHaveURL(/\/entdecken\/im-hotel-ankommen$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Massage im Hotel.");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Massage im Hotel");
     const hint = page.getByTestId("sammlung-hinweis");
     await expect(hint).toContainText("Von SOMA ausgewählt.");
     await expect(hint).toContainText("Eine redaktionelle Auswahl von SOMA. Niemand bezahlt dafür, hier zu erscheinen.");

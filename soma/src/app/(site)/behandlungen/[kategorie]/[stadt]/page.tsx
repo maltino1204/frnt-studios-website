@@ -122,7 +122,7 @@ async function KategorieStadtContent({ category, city }: { category: CategoryDTO
               {category.name} · {city.name}
             </Overline>
             <h1 className="type-display-m">
-              {shy(category.name)} zu Hause <em>in {city.name}.</em>
+              {shy(category.name)} zu Hause <em>in {city.name}</em>
             </h1>
             <p className="max-w-[36rem] type-body-l text-ink-muted">
               {n > 0
@@ -161,7 +161,7 @@ async function KategorieStadtContent({ category, city }: { category: CategoryDTO
               </section>
             ) : (
               // EmptyState renders its own h2.
-              <EmptyState title={`${category.name} in ${city.name} ist bald da.`} seed={`${category.slug}:${city.slug}`} tone={category.slug} className="rounded-card bg-surface-raised p-6 shadow-raised md:p-8">
+              <EmptyState title={`${category.name} in ${city.name} ist bald da`} seed={`${category.slug}:${city.slug}`} tone={category.slug} className="rounded-card bg-surface-raised p-6 shadow-raised md:p-8">
                 Gib deine Postleitzahl ein: Wir zeigen dir Profis, die zu dir kommen, oder sagen dir Bescheid, sobald es in deiner Gegend losgeht.
               </EmptyState>
             )}
@@ -187,7 +187,7 @@ async function KategorieStadtContent({ category, city }: { category: CategoryDTO
             <div className="flex flex-col gap-4 lg:col-span-4">
               <Overline>{city.name}</Overline>
               <h2 id="mehr-titel" className="type-display-l">
-                Mehr in {city.name}.
+                Mehr in {city.name}
               </h2>
             </div>
             <LinkGrid
@@ -209,7 +209,7 @@ async function KategorieStadtContent({ category, city }: { category: CategoryDTO
             <div className="flex flex-col gap-4 lg:col-span-4">
               <Overline>{category.name}</Overline>
               <h2 id="andere-staedte-titel" className="type-display-l">
-                {category.name} in anderen Städten.
+                {category.name} in anderen Städten
               </h2>
             </div>
             <LinkGrid

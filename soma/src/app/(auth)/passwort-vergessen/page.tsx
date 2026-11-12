@@ -16,7 +16,7 @@ export default async function PasswortPage({ searchParams }: { searchParams: Pro
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-4">
         <Overline>Passwort</Overline>
-        <h1 className="type-h1">{token ? "Passwort festlegen." : "Passwort vergessen."}</h1>
+        <h1 className="type-h1">{token ? "Passwort festlegen" : "Passwort vergessen"}</h1>
         <p className="type-body text-ink-muted">
           {token
             ? "Wähl ein Passwort mit mindestens 10 Zeichen. Damit meldest du dich künftig an."

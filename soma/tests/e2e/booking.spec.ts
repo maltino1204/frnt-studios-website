@@ -44,7 +44,7 @@ test("instant booking: search → checkout → confirmation → free cancellatio
   // Slot chip goes straight to checkout.
   await row.locator('a[href*="/buchen"]').first().click();
   await page.waitForURL(/\/buchen\?/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Termin buchen.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Termin buchen");
 
   // Saved default address for the searched PLZ is preselected; dev payments are clearly labelled.
   await expect(page.getByRole("radio", { name: /Zuhause · Standard/ })).toBeChecked();
@@ -70,7 +70,7 @@ test("instant booking: search → checkout → confirmation → free cancellatio
   created.push(bookingId);
 
   // Confirmation: status, Start-Code, same total.
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bestätigt.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bestätigt");
   await expect(page.getByText("Dein Start-Code", { exact: false })).toBeVisible();
   await expect(page.locator("main")).toContainText(/\b\d{4}\b/);
   const confTotal = await page.getByText("Gesamtpreis", { exact: true }).locator("xpath=..").innerText();
@@ -87,7 +87,7 @@ test("instant booking: search → checkout → confirmation → free cancellatio
   // Free either by tier (≥ 24 h) or by the 15-minute Bedenkzeit right after booking (audit-1 R10).
   await expect(dialog).toContainText(/Die Stornierung ist jetzt noch kostenlos\.|In den ersten 15\s+Minuten nach der Buchung immer kostenlos stornierbar/);
   await dialog.getByRole("button", { name: "Kostenlos stornieren" }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Storniert.", { timeout: 15_000 });
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Storniert", { timeout: 15_000 });
   await expect(page.locator("main")).toContainText("Es fallen keine Kosten an.");
   created.splice(created.indexOf(bookingId), 1);
 });
@@ -97,7 +97,7 @@ test("approval mode: request is labelled 'anfragen', shows deadline, and can be 
   const { row } = await findRow(page, "Auf Anfrage");
   await row.locator('a[href*="/buchen"]').first().click();
   await page.waitForURL(/\/buchen\?/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Termin anfragen.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Termin anfragen");
 
   const cta = visibleCta(page, /Zahlungspflichtig anfragen/);
   await expect(cta).toBeVisible();
@@ -132,7 +132,7 @@ test("a slot that is already held cannot be booked twice (two customers)", async
   const pageB = await ctxB.newPage();
   await login(pageB, USERS.otherCustomer);
   await pageB.goto(href);
-  await expect(pageB.getByRole("heading", { level: 1 })).toHaveText("Termin buchen.");
+  await expect(pageB.getByRole("heading", { level: 1 })).toHaveText("Termin buchen");
 
   // Customer A books the slot.
   await page.goto(href);
@@ -141,7 +141,7 @@ test("a slot that is already held cannot be booked twice (two customers)", async
   await page.waitForURL(/\/buchung\/[0-9a-f-]{36}/, { timeout: 30_000 });
   const bookingId = idFromPath(page.url());
   created.push(bookingId);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bestätigt.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bestätigt");
 
   // Customer B now tries the same slot with a new address in the same PLZ.
   const plz = new URL(href, "http://x").searchParams.get("plz");
@@ -155,7 +155,7 @@ test("a slot that is already held cannot be booked twice (two customers)", async
   }
   await pageB.getByLabel(/Ich verlange ausdrücklich/).check();
   await visibleCta(pageB, /Zahlungspflichtig buchen/).click();
-  await expect(pageB.getByRole("heading", { name: "Dieser Termin wurde gerade vergeben." })).toBeVisible({ timeout: 20_000 });
+  await expect(pageB.getByRole("heading", { name: "Dieser Termin wurde gerade vergeben" })).toBeVisible({ timeout: 20_000 });
   await expect(pageB).toHaveURL(/\/buchen\?/);
   await ctxB.close();
 });

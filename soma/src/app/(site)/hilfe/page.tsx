@@ -151,7 +151,7 @@ export default async function HilfePage() {
       path={routes.help()}
       title={
         <>
-          Antworten, <em>bevor du fragst.</em>
+          Antworten, <em>bevor du fragst</em>
         </>
       }
       lead="Die häufigsten Fragen rund um Buchung, Bezahlung und deinen Termin. Deine Frage ist nicht dabei? Schreib uns."

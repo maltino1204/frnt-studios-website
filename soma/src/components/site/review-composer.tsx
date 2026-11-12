@@ -143,7 +143,7 @@ export function ReviewComposer({ bookingId, providerName, tags }: { bookingId: s
         <SubmitButton disabled={rating === 0} loading={pending}>
           Bewertung senden
         </SubmitButton>
-        {rating === 0 ? <p className="type-caption text-ink-muted">Wähl zuerst 1 bis 5 Sterne.</p> : null}
+        {rating === 0 ? <p className="type-caption text-ink-muted">Wähl zuerst 1 bis 5 Sterne</p> : null}
       </div>
     </form>
   );

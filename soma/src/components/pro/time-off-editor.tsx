@@ -94,7 +94,7 @@ export function TimeOffEditor({ entries }: { entries: TimeOffDTO[] }) {
           </ul>
         ) : (
           <div className="rounded-card bg-surface-raised px-5 shadow-raised">
-            <EmptyState className="py-6!" seed="pro-abwesenheit" title="Keine Abwesenheiten.">
+            <EmptyState className="py-6!" seed="pro-abwesenheit" title="Keine Abwesenheiten">
               Trage Urlaub, Fortbildungen oder freie Nachmittage ein – dann bietet SOMA in dieser Zeit keine Termine an.
             </EmptyState>
           </div>
@@ -147,7 +147,7 @@ export function TimeOffEditor({ entries }: { entries: TimeOffDTO[] }) {
         <div aria-live="polite" className="flex flex-col gap-3">
           {error ? <Notice kind="danger">{error}</Notice> : null}
           {conflicts > 0 ? (
-            <Notice kind="warning" title={`${plural(conflicts, "Termin liegt", "Termine liegen")} in diesem Zeitraum.`}>
+            <Notice kind="warning" title={`${plural(conflicts, "Termin liegt", "Termine liegen")} in diesem Zeitraum`}>
               Bestehende Termine werden nicht automatisch storniert. Bitte prüf sie unter <Link href={`${routes.pro.bookings()}?tab=bevorstehend`}>Termine</Link>.
             </Notice>
           ) : null}

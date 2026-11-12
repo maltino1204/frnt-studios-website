@@ -163,7 +163,7 @@ test("T4 an unserved PLZ offers the waitlist and still reaches /suche", async ({
   await expect(entry.getByRole("button", { name: "Benachrichtigen" })).toBeVisible();
   await submitIn(entry).click();
   await page.waitForURL(/\/suche\?plz=01067/);
-  await expect(page.getByText("In 01067 gibt es noch keine Profis auf SOMA.")).toBeVisible();
+  await expect(page.getByText("In 01067 gibt es noch keine Profis auf SOMA", { exact: true })).toBeVisible();
   await expect(page.getByLabel(/E-Mail/).first()).toBeVisible();
 });
 
@@ -301,7 +301,7 @@ test("T10 „Profi werden“ reaches onboarding; „Konditionen ansehen“ reach
   await cta.scrollIntoViewIfNeeded();
   await cta.click();
   await page.waitForURL(/\/pro\/registrieren$/);
-  await expect(page.locator("h1")).toContainText("Werde Profi auf SOMA.");
+  await expect(page.locator("h1")).toContainText("Werde Profi auf SOMA");
 });
 
 test("T11 login and legal links resolve", async ({ page, request }) => {

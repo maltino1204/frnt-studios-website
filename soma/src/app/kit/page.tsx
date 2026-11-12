@@ -22,7 +22,7 @@ export default function KitPage() {
       <Container width="reading" className="flex flex-col gap-6">
         <Wordmark />
         <Overline>Intern</Overline>
-        <h1 className="type-display-m">Das UI-Kit ist jetzt das Markenbuch.</h1>
+        <h1 className="type-display-m">Das UI-Kit ist jetzt das Markenbuch</h1>
         <p className="type-body-l text-ink-muted">
           Logos, Farben, Schrift, Motiv und Komponenten der neuen Marke stehen im Markenbuch – mit den echten Master-Dateien.
         </p>

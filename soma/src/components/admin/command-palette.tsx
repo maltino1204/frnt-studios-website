@@ -308,7 +308,7 @@ export function CommandPalette({ groups }: { groups: NavGroup[] }) {
           </div>
         ))}
         {options.length === 0 ? <p className="px-3 py-8 text-center type-body-s text-ink-muted">{loading ? "Suche läuft …" : failed ? "Die Suche ist gerade nicht erreichbar." : `Keine Treffer für „${term}“.`}</p> : null}
-        {term.length === 1 ? <p className="px-3 pt-1 pb-2 type-caption text-ink-muted">Ab zwei Zeichen werden auch Buchungen, Profis und Konten durchsucht.</p> : null}
+        {term.length === 1 ? <p className="px-3 pt-1 pb-2 type-caption text-ink-muted">Ab zwei Zeichen werden auch Buchungen, Profis und Konten durchsucht</p> : null}
       </div>
 
       <div className="flex items-center justify-between gap-3 border-t border-line bg-surface/60 px-4 py-2.5 type-caption text-ink-muted max-sm:hidden">

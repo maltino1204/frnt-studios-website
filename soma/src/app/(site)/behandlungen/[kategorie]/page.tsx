@@ -172,7 +172,7 @@ async function KategorieContent({ category }: { category: CategoryDTO }) {
                 <div className="flex max-w-reading flex-col gap-4">
                   <Overline>Profis</Overline>
                   <h2 id="profis-titel" className="type-display-l">
-                    Profis für {category.name}.
+                    Profis für {category.name}
                   </h2>
                   <p className="type-body-l text-ink-muted">Geprüft, bewertet nach echten Terminen und mit eigenem Preis.</p>
                 </div>
@@ -193,7 +193,7 @@ async function KategorieContent({ category }: { category: CategoryDTO }) {
             <div className="flex flex-col gap-4 lg:col-span-4">
               <Overline>Städte</Overline>
               <h2 id="staedte-titel" className="type-display-l">
-                {category.name} in deiner Stadt.
+                {category.name} in deiner Stadt
               </h2>
             </div>
             <LinkGrid
@@ -211,7 +211,7 @@ async function KategorieContent({ category }: { category: CategoryDTO }) {
 
       <Section aria-label="Häufige Fragen" className="pt-0">
         <Container>
-          <FaqSection items={faq} title={<>Gut zu wissen.</>} />
+          <FaqSection items={faq} title={<>Gut zu wissen</>} />
         </Container>
       </Section>
     </>
