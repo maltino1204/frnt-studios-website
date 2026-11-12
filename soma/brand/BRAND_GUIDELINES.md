@@ -1,11 +1,22 @@
 # SOMA: Brand guidelines
 
-*v1.2.1 · 1 Nov 2026 (after Brand Audit 3). Identity sections by the Identity Designer. The sections **Photography**, **Motion** and **Applications** belong to the Digital Art Director.*
+*v1.3 · 12 Nov 2026 (unslop pass, client decision). Identity sections by the Identity Designer. The sections **Photography**, **Motion** and **Applications** belong to the Digital Art Director.*
 
 > **Pending client actions** (open after Brand Audit 3):
 > 1. **Human tests O1b, O4a/O4b and O7** (recall, line-ups against rings and against filled badges, unwanted associations). They need at least 8 people outside the team; the protocol, the pass/fail rule and the fallback are in `LOGO_USAGE.md` § 2.1. They decide whether Originality reaches 8.
 > 2. **Trademark search (O6, with L4)** for the word mark "SOMA" and the figurative mark (S im O with the Versatz). Vienna classes 27.5 and 26.1 / 26.3; Nice classes 35, 44 and 9/42; DE and EU. The client's lawyer does it, and the decision is logged in `PLAN.md`. It blocks a public launch.
 
+> **Changelog**
+> - v1.3 · 2026-11-12 · Unslop pass (client decision)
+> - v1.2.1 · 2026-11-01 · Brand Audit 3 (documentation only)
+> - v1.2 · Brand Audit 2 · v1.1 · Brand Audit 1
+>
+> **v1.3 (unslop pass, client decision 2026-11-12):** polish only. Palette, fonts, layout, photography, the arch, the tagline and the one italic clause per page stay.
+> - **Eyebrow, overline and Ortszeile in sentence case** (§ 4.3): 12 px, 500, +0.01em, no capitals, no wide tracking. Small text never gets wide tracking.
+> - **Headline punctuation and titles** (§ 4.4, `BRAND_VOICE.md` § 4): one-sentence headings, labels, buttons and captions end without a full stop; two-sentence claims keep theirs. No greeting headlines: the title names the context („Heute“, „Dein Konto“, „Anmelden“).
+> - **Dashboards** (§ 9.3): a stat card is its label, the figure and its change with the comparison; no sparklines, mini bars or icons. One main chart leads a dashboard.
+> - **Grid:** the header wordmark is 16 / 20 px (was 15 / 18), on the 4 px grid.
+>
 > **v1.2.1 (Brand Audit 3, documentation only):**
 > - The seal's genre figure is corrected (N10): 0.24 against rings, but **0.71–0.75 against filled S badges** (§ 2).
 > - The people-test protocol now has a badge line-up and an association question, with pass/fail rules (N9).
@@ -285,7 +296,7 @@ Every candidate is SIL OFL from Google Fonts, licensed for web, app and logo use
 | `body` (M) | Instrument Sans | 400 | 16 | `1rem` | 1.55 | −0.002em | Default |
 | `body-s` | Instrument Sans | 400 | 14 | `0.875rem` | 1.50 | 0 | Secondary, tables |
 | `small` (= caption) | Instrument Sans | 450 | 12 | `0.75rem` | 1.40 | +0.01em | Captions, timestamps; never below 12 px |
-| `eyebrow` (= overline) | Instrument Sans | 600, caps | 12 | `0.75rem` | 1.20 | +0.12em | At most three words; `type-place` for the Ortszeile |
+| `eyebrow` (= overline) | Instrument Sans | 500, sentence case (v1.3) | 12 | `0.75rem` | 1.20 | +0.01em | At most three words; never uppercase. `type-place` for the Ortszeile: the same size, 500, +0.01em, sentence case, tabular figures, line height 1.3 |
 | `button` | Instrument Sans | 560 | 15 → 16 | `clamp(0.9375rem, 0.9167rem + 0.0926vw, 1rem)` | 1.20 | −0.004em | Buttons |
 | `label` | Instrument Sans | 540 | 14 → 15 | `clamp(0.875rem, 0.8542rem + 0.0926vw, 0.9375rem)` | 1.20 | −0.002em | Tabs, chips, slots |
 | `label-s` | Instrument Sans | 540 | 13 | `0.8125rem` | 1.20 | 0 | Field labels, table headers |
@@ -294,23 +305,26 @@ Every candidate is SIL OFL from Google Fonts, licensed for web, app and logo use
 
 **Optical size.**
 - Newsreader is loaded as its **opsz 72** display instance. It is used from 24 px upward only. Below that, the serif is not used, except as an italic accent inside sans headings (≥ 18 px).
-- Instrument Sans has no opsz axis, so tracking does the optical work: it tightens on larger headings and opens up on small caps and the eyebrow.
+- Instrument Sans has no opsz axis, so tracking does the optical work: it tightens on larger headings. Small text (eyebrow, overline, Ortszeile, captions) stays at 0 to +0.01em and is never set in capitals (v1.3).
 - `font-optical-sizing: auto` stays on, for system fallbacks.
 
 ### 4.4 Rules
 
 - **One serif headline per view** (strategy; made precise in v1.1, Brand Audit 1 C5).
-  - A view has at most one serif *headline*: the hero, the page title, a greeting ("Guten Abend, Julia."), an empty-state title or a dialog title. Every other heading in that view is set in the sans (`heading-*`).
+  - A view has at most one serif *headline*: the hero, the page title (e.g. „Dein Konto“, „Heute“), an empty-state title or a dialog title. Every other heading in that view is set in the sans (`heading-*`).
   - **Names are not headlines.** A Profi's name may be set in the serif on cards and in the profile header (`display-s` / 26 px). It is identity, like a signature.
   - **Quotes:** at most one serif quote per view. Further testimonials use the sans (`body-l`).
   - Forms, tables, buttons, labels, numbers and navigation are always sans.
 - **Italic accents: at most one per page** (Brand Audit 1, L1). The italic is a signature, not a habit.
   - Marketing pages may have **one** italic accent clause, in the hero: *Du bleibst. <em>Dein Profi kommt.</em>* All other headlines on that page are roman. When the tagline "Your body. Your place." appears in the page content, it *is* the page's italic moment.
   - **The footer sign-off is exempt** (Brand Audit 2, N3). The tagline under the wordmark in the site footer is the **tagline lockup** (`LOGO_USAGE.md` § 2): it belongs to the logo, like the descriptor, and it does not count as the page's italic clause. It stays exempt only as the lockup: the wordmark with the tagline directly beneath it (`lang="en"`, `type-accent`), inside `<footer>`, once per page, with nothing else in italic in the footer (as built in `components/site/site-footer.tsx`).
-  - **App screens** (account, booking, SOMA Pro, Admin) have **no** italic accent clause. A greeting is roman: "Guten Abend, Julia."
+  - **App screens** (account, booking, SOMA Pro, Admin) have **no** italic accent clause.
   - Mechanics: inside serif headlines (`display-*`, `h1`, `h2`), `<em>` switches to Newsreader **Italic** at the same size and weight. Inside sans headings it becomes a serif italic clause at 1.08em with no extra leading. Never in buttons, labels, inputs or tables.
   - Check: count the italic clauses (`<em>` in `h1`–`h3`, and any element set in Newsreader Italic) per route **outside `<footer>`**: ≤ 1, and 0 in `/konto`, `/buchung`, `/pro` and `/admin`.
 - **The tagline** "Your body. Your place." is always Newsreader Display Italic, `lang="en"`, and never set in the sans.
+- **Titles name the context** (v1.3). No greeting headlines („Guten Abend, Julia.“, „Willkommen zurück.“): the page title is the page or the period („Heute“, „Dein Konto“, „Anmelden“). A name may stay as quiet meta.
+- **Headline punctuation** (v1.3, `BRAND_VOICE.md` § 4). One-sentence headings, labels, buttons and captions end without a full stop („Konto erstellen“, „Bestätigt“). Claims of two or more short sentences keep theirs („Your body. Your place.“, „Drei Schritte. Kein Weg.“). Paragraphs keep their full stops.
+- **Labels are never uppercase** (v1.3). Eyebrows, overlines, sidebar section labels and Ortszeilen are set in sentence case.
 - **Numbers** use tabular lining figures everywhere they align (`num`, `type-numeric`). German formats with non-breaking spaces: `84 €`, `14:30 Uhr`, `Fr., 14. Nov.`, `1.284,50 €`.
 - **German line breaks:**
   - Headlines use `text-wrap: balance`; insert `&shy;` into compounds of more than 14 characters.
@@ -498,7 +512,7 @@ The rendered references are on `/kit/marke` § 6. API names refer to `src/compon
 | **Input, Select, Textarea** (`Field`) | 48 px, radius 8, Paper fill, 1 px `line-control` border (3.7:1), `inset-shadow-field`. Label `label-s` above; helper `small` below; control text 16 px. | **focus:** border Oxblood + 3 px `focus-glow`. **error:** border danger, message below with `CircleAlert` + text, `aria-invalid`, `aria-describedby`. **success:** `CircleCheck` + text in success colour. **disabled:** linen fill, oat border, taupe text. **filled / placeholder:** the placeholder is umber (5.1:1), never the only label. |
 | **Search control** | Mobile: a stacked card (Behandlung / Ort / Wann, 1 px oat dividers) with a full-width **Oxblood** button. On the home page the search is the screen's one primary action, so it carries the accent; elsewhere (filters on `/suche`) the button is Espresso. From 768 px: one pill (radius full, `shadow-float`) with three segments and the button inside. | **Segment focus:** linen fill + focus ring on the segment. **Filled:** value in `body`, label in `small` 600. **Empty:** placeholder umber. **Loading results:** button spinner. |
 | **Chips, segmented** | 36 px pill, `line-mid` ring, `label` 540; long words in `condensed`. | **selected:** Espresso fill, Bone label, a check icon (never colour alone). **hover:** linen. **focus:** ring. **disabled:** taupe. |
-| **Navigation** | Header 60 / 68 px, glass Paper 92 %, micro wordmark left (15 / 18 px), actions right. Tabs: 44 px, active = Espresso text + 2 px Espresso bar. Bottom nav (mobile, `/konto`, `/pro`): 4 items, 22 px icons, **12 px** labels (the text floor; condensed if a label is long). | **active:** Espresso, icon stroke 1.9, linen pill behind, `aria-current="page"`. **inactive:** umber-deep. **focus:** ring. On scroll the header gains a hairline. |
+| **Navigation** | Header 60 / 68 px, glass Paper 92 %, micro wordmark left (16 / 20 px), actions right. Tabs: 44 px, active = Espresso text + 2 px Espresso bar. Bottom nav (mobile, `/konto`, `/pro`): 4 items, 22 px icons, **12 px** labels (the text floor; condensed if a label is long). | **active:** Espresso, icon stroke 1.9, linen pill behind, `aria-current="page"`. **inactive:** umber-deep. **focus:** ring. On scroll the header gains a hairline. |
 | **Service card** | Paper, radius 16, `shadow-raised`. Image: an arch 4:3 inside a 12 px inset (or the wash fallback). Eyebrow = category; title in the sans (`heading-m`, 600: in a list of cards the serif would repeat; § 4.4); meta row (`Clock` duration, the custom category icon + what the Profi brings); a price row above a hairline: "Endpreis inkl. Anfahrt · **ab 84 €**" (tabular). | **hover** (pointer): lift 2 px → `shadow-float`. **pressed:** scale 0.99. **focus:** ring on the card link. **loading:** skeleton with the same shapes. **unavailable:** label "Gerade nicht buchbar" + muted image, never hidden silently. |
 | **Profile card** | O-oval portrait 96 px (wash + initials fallback); name in Newsreader 26; categories; "Profil geprüft" (`ShieldCheck`) only if true; location pills (Zuhause / Hotel / Büro, custom icons) for the places this Profi serves; "Nächster freier Termin · Fr., 14. Nov., 14:30". **No star rating until there are real reviews.** | hover / focus as the service card. Offline or unavailable: "Zurzeit keine Termine" in muted text. |
 | **Date strip, time slots** (`DateStrip`, `TimeSlots`) | Dates: 5–7 tiles, radius 12, day `small` + number 18 / 600 tabular. Slots: a 4-column grid, 44 px, radius 12, `label` tabular. Radiogroup semantics, arrow keys. | **selected:** Espresso fill, Bone text, a check icon in the slot. **today:** a small arch mark (14 × 7) under the number. **unavailable:** sunken fill, taupe, struck through, `aria-disabled` + „ausgebucht“. **focus:** ring. |
@@ -509,6 +523,7 @@ The rendered references are on `/kit/marke` § 6. API names refer to `src/compon
 | **Form feedback** | Inline under the field: icon 16 + one sentence that says what to do ("Bitte gib eine fünfstellige Postleitzahl ein."). On submit, an error summary notice at the top with links to the fields. | Error appears on blur or submit, never while typing; success only where it helps (address in the service area). |
 | **Loading** | Skeletons (Linen, 1.8 s shimmer) in the final shapes; the spinner (2 px, 0.9 s) only inside buttons and inline status: "Freie Termine werden geladen …". | Reduced motion: shimmer 3 s and spinner slower (they keep turning because they are essential feedback). |
 | **Empty state** (`EmptyState`) | A 72 px arch outline in `stone-deep`, title in Newsreader 26 (the view's serif), one or two lines in `small`, one secondary action. | Dense contexts: the text line only. |
+| **Stat card and dashboard** (`StatTile`, v1.3) | Paper, radius 16, `shadow-raised`. The label (`label-s`, umber-deep, no icon), the figure (`numeric`, tabular) and the change with what it compares to („+12 % ggü. Vorwoche“), or one quiet hint. No sparklines, mini bars or icons in a stat card. A dashboard has one main chart that leads: at least two thirds of the content width, 280–360 px tall, a muted dashed grid, muted tabular labels, the lead series in Espresso (no Oxblood in the console). Secondary figures go into a compact table or list, not a row of equal cards. | The change pill carries an arrow and a sign, never colour alone. The chart has a keyboard crosshair, a live region and „Werte als Tabelle“. |
 
 ### 9.4 Responsive and accessible patterns
 

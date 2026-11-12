@@ -1,6 +1,7 @@
 # SOMA: Brand Voice
 
 *Brand Strategist · phase B1 · 1 Nov 2026 · v1.0 · German is the primary language*
+*v1.1 · 12 Nov 2026 · unslop pass (client decision 2026-11-12): headline punctuation (§ 4) and titles that name the context (§ 4)*
 *Strategy: `brand/BRAND_STRATEGY.md`. Landing copy: `brand/COPY_DECK_LANDING.md`.*
 
 This guide is written in English for the team; every sample is the German text to ship. Samples contain real non-breaking spaces (U+00A0) where § 4 requires them, so copy them as they are. Every sample was checked against the product as built: cancellation tiers and the Bedenkzeit (`src/server/domain/cancellation.ts`), the Start-Code (`reference.ts`), payment reserved at booking and charged after the appointment (`payments/stripe.ts`, `booking-engine.ts`), and verification (`base-seed-data.ts`). Numbers shown in examples (54 €, 84 €) are illustrations; in the product they always come from data.
@@ -83,7 +84,9 @@ SOMA addresses **customers and providers with *du***, written in **lowercase** (
 | Duration | UI: „60 Min.“, „2 Std.“, „60 / 90 Min.“. Prose: „60 Minuten“ | — |
 | Numbers | Digits in UI and body text. Headlines may spell out one to twelve. Ratings with a comma, count in brackets | Sieben Behandlungen. · ★ 4,9 (87) |
 | Codes | PLZ: 5 digits, no space. Start-Code: 4 digits. Booking number: „SM-7KX4Q2“ | — |
-| Punctuation | Headlines end with a full stop. **No exclamation marks anywhere.** Question marks only for real questions | — |
+| Punctuation (v1.1) | **One-sentence headings, labels, buttons and captions end without a full stop**: page, section, card, empty-state, notice and dialog titles, check lines, tile lines, captions. **Headlines of two or more short sentences keep their stops**, so the rhythm stays. Paragraphs, messages (toasts, errors, validation) and legal text keep their full stops; abbreviations keep their dot (Zimmernr., MwSt.). **No exclamation marks anywhere.** Question marks only for real questions | „Konto erstellen“ · „Dieser Termin ist nicht mehr frei“ · „Bestätigt“ · but „Your body. Your place.“ · „Du bleibst. Dein Profi kommt.“ · „Drei Schritte. Kein Weg.“ |
+| Titles (v1.1) | **No greeting headlines.** The title names the context: the page, the period or the task. A name may stay as quiet meta next to it. A toast may greet („Willkommen zurück, Julia. Deine Auswahl ist erhalten geblieben.“), never with an exclamation mark | „Heute“ (SOMA Pro), „Dein Konto“, „Anmelden“ – not „Guten Abend, Julia.“ or „Willkommen zurück.“ |
+| Labels (v1.1) | Eyebrows, overlines, sidebar section labels and Ortszeilen are written and set in sentence case, never in capitals | „Profil & Angebot“ · „Altbau, 3. OG · Berlin-Prenzlauer Berg · 10:30“ |
 | Capitals | German orthography; *du* lowercase; SOMA in capitals; hyphenated brand compounds (SOMA-Garantie, SOMA-Guthaben, Start-Code); product name „SOMA Pro“ without a hyphen | — |
 | Ampersand | Only in names; „und“ in sentences | Haare & Styling · Beauty & Wellness |
 | Word order | Always „Beauty & Wellness“, never „Wellness & Beauty“ | — |
@@ -149,21 +152,21 @@ SOMA addresses **customers and providers with *du***, written in **lowercase** (
 **Customer**
 1. Your body. Your place.
 2. Du bleibst. Dein Profi kommt.
-3. Nach der Massage: schon zu Hause.
-4. Geprüft, bevor es klingelt.
-5. Der Endpreis steht, bevor du buchst.
+3. Nach der Massage: schon zu Hause
+4. Geprüft, bevor es klingelt
+5. Der Endpreis steht, bevor du buchst
 6. Zu Hause. Im Hotel. Im Büro.
 7. Sieben Behandlungen. Ein Ort: deiner.
-8. Deine Adresse sieht nur dein Profi.
-9. Zimmer 614, 21:10 Uhr.
+8. Deine Adresse sieht nur dein Profi
+9. Zimmer 614, 21:10 Uhr
 10. Drei Wochen später. Gleicher Profi, gleiche Adresse.
 11. Die Stunde gehört der Behandlung. Nicht dem Weg dorthin.
 
-**SEO and category pages:** „Massage bei dir zu Hause in Berlin.“ · „Maniküre, die zu dir kommt.“
+**SEO and category pages:** „Massage bei dir zu Hause in Berlin“ · „Maniküre, die zu dir kommt“
 
 **Provider**
 1. Dein Können. Deine Preise. Deine Zeiten.
-2. Selbstständig, aber nicht allein.
+2. Selbstständig, aber nicht allein
 3. Bezahlt wird über SOMA. Nicht an der Tür.
 4. Bring deine Stammkundschaft mit. Für 5 %.
 
@@ -172,13 +175,13 @@ Each category has a **tile line** (≤ 6 words), a **category text** (≤ 2 sent
 
 | Category | Tile line | Category text |
 |---|---|---|
-| **Massage** | Klassisch, Aromaöl, Hot Stone. | Wellnessmassagen von geprüften Profis – klassisch, mit Aromaöl, Hot Stone oder kurz für Rücken und Nacken. Liege, Öl und Tücher kommen mit. |
-| **Maniküre** | Von klassisch mit Lack bis Gel. | Klassisch mit Lack, Shellac oder Gel-Modellage – von Profis mit Kurszertifikat. Ein Tisch mit gutem Licht genügt. |
-| **Pediküre** | Kosmetische Fußpflege im eigenen Sessel. | Kosmetische Pediküre – klassisch, mit Shellac oder mit Fußmassage. Keine medizinische Fußpflege. |
-| **Kosmetik** | Gesichtsbehandlungen und Waxing. | Gesichtsbehandlungen und Waxing von Profis mit Kosmetikausbildung – mit professionellen Produkten, an einem ruhigen Platz bei dir. |
-| **Haare & Styling** | Föhnen, Schnitt, Hochsteckfrisur. | Föhnen, Haarschnitt und Hochsteckfrisur von Profis mit Meisterbrief oder Eintragung in die Handwerksrolle. |
-| **Brows & Lashes** | Lifting, Lamination, Verlängerung. | Augenbrauen und Wimpern von Profis mit Kurszertifikat. Einen Verträglichkeitstest stimmst du auf Wunsch vorab mit deinem Profi ab. |
-| **Make-up** | Für Büro, Abend und Hochzeit. | Make-up für den Alltag, besondere Abende und deinen großen Tag – zu Hause oder im Hotel. Für Braut-Make-up gibt es eine eigene Probe. |
+| **Massage** | Klassisch, Aromaöl, Hot Stone | Wellnessmassagen von geprüften Profis – klassisch, mit Aromaöl, Hot Stone oder kurz für Rücken und Nacken. Liege, Öl und Tücher kommen mit. |
+| **Maniküre** | Von klassisch mit Lack bis Gel | Klassisch mit Lack, Shellac oder Gel-Modellage – von Profis mit Kurszertifikat. Ein Tisch mit gutem Licht genügt. |
+| **Pediküre** | Kosmetische Fußpflege im eigenen Sessel | Kosmetische Pediküre – klassisch, mit Shellac oder mit Fußmassage. Keine medizinische Fußpflege. |
+| **Kosmetik** | Gesichtsbehandlungen und Waxing | Gesichtsbehandlungen und Waxing von Profis mit Kosmetikausbildung – mit professionellen Produkten, an einem ruhigen Platz bei dir. |
+| **Haare & Styling** | Föhnen, Schnitt, Hochsteckfrisur | Föhnen, Haarschnitt und Hochsteckfrisur von Profis mit Meisterbrief oder Eintragung in die Handwerksrolle. |
+| **Brows & Lashes** | Lifting, Lamination, Verlängerung | Augenbrauen und Wimpern von Profis mit Kurszertifikat. Einen Verträglichkeitstest stimmst du auf Wunsch vorab mit deinem Profi ab. |
+| **Make-up** | Für Büro, Abend und Hochzeit | Make-up für den Alltag, besondere Abende und deinen großen Tag – zu Hause oder im Hotel. Für Braut-Make-up gibt es eine eigene Probe. |
 
 | Sample service | Description | Preparation note |
 |---|---|---|
@@ -232,29 +235,29 @@ Rules: verb + object, ≤ 3 words, no „Jetzt“, no exclamation mark. Where mo
 ### 7.5 Empty states
 | Where | Title | Body | Action |
 |---|---|---|---|
-| Search, nothing on that day | Am Do., 12. Nov. ist in 10435 niemand frei. | An diesen Tagen gibt es noch freie Termine: | Day chips (as in `/suche` today) |
-| Search, no supply in the PLZ | In 12345 gibt es noch keine Profis auf SOMA. | Sollen wir dir Bescheid geben, sobald es losgeht? | E-Mail field + **Benachrichtigen** → „Eingetragen. Wir melden uns, sobald Profis in 12345 buchbar sind.“ |
-| Bookings | Noch keine Termine. | Wenn du buchst, findest du hier Zeit, Ort, Start-Code und Stornofrist. | Behandlungen entdecken |
-| Favourites | Noch keine Favoriten. | Tipp bei einem Profil auf das Herz – dann findest du es hier wieder. | — |
-| Credit | Noch kein Guthaben. | Guthaben aus Empfehlungen und Gutschriften erscheint hier. | Empfehlen |
-| Inbox | Keine neuen Nachrichten. | — | — |
-| SOMA Pro · requests | Keine offenen Anfragen. | Neue Anfragen erscheinen hier – mit Antwortfrist. | — |
-| SOMA Pro · reviews | Noch keine Bewertungen. | Nach deinen ersten Terminen kann deine Kundschaft dich bewerten. | — |
-| SOMA Pro · earnings | Noch keine Einnahmen. | Nach deinem ersten abgeschlossenen Termin siehst du hier Betrag, Provision und Auszahlung. | — |
+| Search, nothing on that day | Am Do., 12. Nov. ist in 10435 niemand frei | An diesen Tagen gibt es noch freie Termine: | Day chips (as in `/suche` today) |
+| Search, no supply in the PLZ | In 12345 gibt es noch keine Profis auf SOMA | Sollen wir dir Bescheid geben, sobald es losgeht? | E-Mail field + **Benachrichtigen** → „Eingetragen. Wir melden uns, sobald Profis in 12345 buchbar sind.“ |
+| Bookings | Noch keine Termine | Wenn du buchst, findest du hier Zeit, Ort, Start-Code und Stornofrist. | Behandlungen entdecken |
+| Favourites | Noch keine Favoriten | Tipp bei einem Profil auf das Herz – dann findest du es hier wieder. | — |
+| Credit | Noch kein Guthaben | Guthaben aus Empfehlungen und Gutschriften erscheint hier. | Empfehlen |
+| Inbox | Keine neuen Nachrichten | — | — |
+| SOMA Pro · requests | Keine offenen Anfragen | Neue Anfragen erscheinen hier – mit Antwortfrist. | — |
+| SOMA Pro · reviews | Noch keine Bewertungen | Nach deinen ersten Terminen kann deine Kundschaft dich bewerten. | — |
+| SOMA Pro · earnings | Noch keine Einnahmen | Nach deinem ersten abgeschlossenen Termin siehst du hier Betrag, Provision und Auszahlung. | — |
 
 ### 7.6 Error states
 Strings marked ⓔ are used by the E2E suite; keep their wording exactly.
 
 | Case | Title | Body | Action |
 |---|---|---|---|
-| **Network / offline** | Gerade keine Verbindung. | Deine Termine sind gespeichert. Sobald du wieder online bist, geht es hier weiter. | Erneut versuchen |
-| Generic | Das hat gerade nicht geklappt. | Bitte versuch es in einem Moment noch einmal. *(+ Fehlercode)* | Erneut versuchen |
-| **Slot taken** | Dieser Termin wurde gerade vergeben. ⓔ | Wähl bitte eine andere Uhrzeit. Es wurde nichts gebucht oder belastet. | Andere Zeiten ansehen |
-| Hold expired | Deine Reservierung ist abgelaufen. | Während du bezahlst, halten wir den Termin 10 Minuten für dich frei. Belastet wurde nichts. | Termin neu wählen |
-| **Payment failed** | Die Zahlung hat nicht geklappt. | Belastet wurde nichts. Prüf deine Angaben oder versuch es mit einer anderen Karte. | Erneut bezahlen |
-| Outside radius | Diese Adresse liegt außerhalb von Annas Einsatzgebiet. | Wähl eine andere Adresse oder einen Profi, der zu dir kommt. | Andere Profis finden |
-| Booking not found | Diese Buchung finden wir nicht. ⓔ | Prüf den Link oder melde dich mit dem Konto an, mit dem du gebucht hast. | Anmelden |
-| 404 | Seite nicht gefunden. | Vielleicht ist der Link veraltet. | Zur Startseite |
+| **Network / offline** | Gerade keine Verbindung | Deine Termine sind gespeichert. Sobald du wieder online bist, geht es hier weiter. | Erneut versuchen |
+| Generic | Das hat gerade nicht geklappt | Bitte versuch es in einem Moment noch einmal. *(+ Fehlercode)* | Erneut versuchen |
+| **Slot taken** | Dieser Termin wurde gerade vergeben ⓔ | Wähl bitte eine andere Uhrzeit. Es wurde nichts gebucht oder belastet. | Andere Zeiten ansehen |
+| Hold expired | Deine Reservierung ist abgelaufen | Während du bezahlst, halten wir den Termin 10 Minuten für dich frei. Belastet wurde nichts. | Termin neu wählen |
+| **Payment failed** | Die Zahlung hat nicht geklappt | Belastet wurde nichts. Prüf deine Angaben oder versuch es mit einer anderen Karte. | Erneut bezahlen |
+| Outside radius | Diese Adresse liegt außerhalb von Annas Einsatzgebiet | Wähl eine andere Adresse oder einen Profi, der zu dir kommt. | Andere Profis finden |
+| Booking not found | Diese Buchung finden wir nicht ⓔ | Prüf den Link oder melde dich mit dem Konto an, mit dem du gebucht hast. | Anmelden |
+| 404 | Seite nicht gefunden | Vielleicht ist der Link veraltet. | Zur Startseite |
 | Location denied | — | Dein Gerät gibt keinen Standort frei. Bitte gib deine Postleitzahl ein. | — |
 
 **Validation (inline)**
@@ -475,6 +478,7 @@ No emoji, at most two descriptive hashtags, AI imagery labelled per platform rul
 2. *du* in lowercase, with no *Sie* on the same surface.
 3. No banned words (§ 6.3). Provider texts also pass `content-lint.ts`.
 4. Dates, times, prices and units use NBSP; quotes are „…“; no exclamation marks; no emoji.
+4a. One-sentence headings, labels, buttons and captions have no full stop; no greeting headline; labels in sentence case (§ 4, v1.1).
 5. The Profi is named or is „dein Profi“, never „unser“.
 6. CTAs are verb + object; the price is on payment buttons.
 7. English is limited to the tagline and descriptor.

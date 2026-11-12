@@ -38,6 +38,21 @@ This plan sets the single creative direction, the order of work, file ownership 
   - the AGB placeholders, flagged ⚖ for the lawyer.
 - **2026-11-01** (Strategist, Lead-approved): customers are addressed with *du*; "Profi" stays; the provider product is
   "SOMA Pro"; German signature line „Du bleibst. Dein Profi kommt.“
+- **2026-11-12: Unslop pass (polish mode, `soma/.claude/skills/unslop`, CC BY 4.0, Damir Sokolovsky).** Palette,
+  fonts, layout, photography, the arch, the tagline „Your body. Your place.“ and the one italic clause per page stay.
+  Approved changes (brand guidelines v1.3, `BRAND_VOICE.md` § 4):
+  - **Labels in sentence case:** `type-eyebrow`, `type-overline` and `type-place` (Ortszeile) drop the capitals and
+    the wide tracking: 12 px, 500, +0.01em. Tokens regenerated; app and brand tokens are equal again.
+  - **No greeting headlines:** the title names the context. Pro „Heute“, customer account „Dein Konto“, login
+    „Anmelden“. The checkout toast „Willkommen zurück, …“ stays (no exclamation mark).
+  - **Dashboards show numbers:** stat cards are label, figure and change with its comparison; no sparklines, mini
+    bars or icons. Admin „Übersicht“ gets one wide main chart (GMV per day for the selected range) next to a compact
+    table of the six secondary KPIs. Pro „Heute“ gets no new chart: its moment is the open request card.
+  - **One-sentence headings, labels, buttons and captions end without a full stop.** Two-sentence claims and
+    paragraphs keep theirs. DB copy: migration `0013_unslop_caption_punctuation.sql` (category taglines).
+  - **Small items:** off-grid pixel values on the 4 px grid (header wordmark 16 / 20 px), „premium“ replaced by
+    what it means, no hover scale on the star rating and the add-address tile.
+  - Not applied, suggestions only: the empty band in the desktop hero, serif Profi names on search cards.
 
 ## Open items before launch (Lead; tracked here so they cannot get lost)
 | Item | Owner | Status | Reference |
