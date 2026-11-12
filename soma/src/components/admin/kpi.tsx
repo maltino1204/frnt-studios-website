@@ -22,43 +22,56 @@ export function DeltaPill({ value, className }: { value: number; className?: str
   );
 }
 
+export type MetricRow = { label: string; value: ReactNode; delta?: number | null; hint?: ReactNode };
+
 /**
- * Compact KPI tile for secondary metrics (dense admin rows): muted label, a
- * heading-l tabular value and the delta pill (or a hint when there is no base).
+ * Secondary KPIs as one compact table (label · figure · change) next to the main chart, instead of a row of equal
+ * cards (unslop pass, client decision 2026-11-12). Figures and changes each sit in one right-aligned tabular
+ * column; the comparison is named once in the header. A row without a base says so.
  */
-export function MetricTile({
-  label,
-  value,
-  delta,
-  deltaLabel = "ggü. Vorperiode",
-  hint,
-  className,
-}: {
-  label: string;
-  value: ReactNode;
-  delta?: number | null;
-  deltaLabel?: string;
-  hint?: ReactNode;
-  className?: string;
-}) {
+export function MetricTable({ title, rows, deltaLabel = "ggü. Vorperiode", className }: { title: string; rows: MetricRow[]; deltaLabel?: string; className?: string }) {
+  const id = `kpi-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
   return (
-    <div className={cn("flex min-w-0 flex-col gap-1.5 rounded-card bg-surface-raised px-4 py-3.5 shadow-raised lg:px-5 lg:py-4", className)}>
-      <p className="truncate type-label-s text-ink-muted" title={label}>
-        {label}
-      </p>
-      <p className="type-heading-l text-ink num">{value}</p>
-      <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 type-caption text-ink-muted">
-        {delta != null ? (
-          <>
-            <DeltaPill value={delta} />
-            <span className="max-sm:sr-only">{deltaLabel}</span>
-          </>
-        ) : hint ? (
-          <span className="truncate">{hint}</span>
-        ) : (
-          <span>ohne Vergleichswert</span>
-        )}
+    <section aria-labelledby={id} className={cn("flex min-w-0 flex-col overflow-hidden rounded-card bg-surface-raised shadow-raised", className)}>
+      <div className="flex min-h-12 items-center justify-between gap-3 border-b border-line px-4 py-2 sm:px-5">
+        <h2 id={id} className="min-w-0 truncate type-heading-s">
+          {title}
+        </h2>
+        <span className="shrink-0 type-caption text-ink-muted">{deltaLabel}</span>
       </div>
-    </div>
+      <div className="flex-1">
+        <table className="h-full w-full type-body-s">
+          <caption className="sr-only">
+            {title}, Änderung {deltaLabel}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col" className="sr-only">
+                Kennzahl
+              </th>
+              <th scope="col" className="sr-only">
+                Wert
+              </th>
+              <th scope="col" className="sr-only">
+                Änderung {deltaLabel}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.label} className="border-b border-line last:border-b-0">
+                <th scope="row" className="py-2.5 pr-2 pl-4 text-left font-normal text-ink-muted sm:pl-5">
+                  {r.label}
+                </th>
+                <td className="px-2 py-2.5 text-right type-label whitespace-nowrap text-ink num">{r.value}</td>
+                <td className="py-2.5 pr-4 pl-1 text-right whitespace-nowrap sm:pr-5">
+                  {r.delta != null ? <DeltaPill value={r.delta} /> : <span className="type-caption text-ink-muted">{r.hint ?? "ohne Vergleichswert"}</span>}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
   );
 }
