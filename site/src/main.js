@@ -36,13 +36,20 @@ function beschriften(i, x, y, d) {
 const stationen = $('#stationen'), zu = (i, behavior = 'smooth') => scrollTo({ top: flug.offsetTop + (flug.offsetHeight - buehne.offsetHeight) * raum.anteil(i + 2), behavior });
 artikel.forEach((a, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = $('h3', a).textContent; b.addEventListener('click', () => zu(i)); stationen.append(b); });
 
+/* Jede Tafel lässt sich anwählen, auch unterwegs: Über ihr liegt ein echter Link in genau der Form, die der Raum gerade zeichnet.
+   Tastatur und Vorlesen nutzen den Link in der Beschriftung, deshalb ist dieser hier aus beidem heraus. */
+const griffe = document.createElement('div'); griffe.className = 'griffe'; griffe.setAttribute('aria-hidden', 'true'); $('.arbeiten').before(griffe);
+const griff = artikel.map((a, i) => { const g = document.createElement('a'); g.href = $('.text', a).href; g.tabIndex = -1; g.draggable = false; g.hidden = true; griffe.append(g);
+  const hebe = (ja) => { raum?.heb(ja ? i : -1); a.classList.toggle('gemeint', ja); }; g.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && hebe(true)); g.addEventListener('pointerleave', () => hebe(false)); return g; });
+const greifen = (i, ecken) => { const g = griff[i]; g.hidden = !ecken; if (ecken) g.style.clipPath = `polygon(${ecken.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(',')})`; else artikel[i].classList.remove('gemeint'); };
+
 /* Der Raum lädt nach dem ersten Bild. Ohne WebGL bleibt das Standbild und darunter die normale Liste. */
 const zurArbeit = (i) => { if (an() && location.hash === '#arbeiten' && i >= 0) zu(i, 'instant'); };
 async function raumStarten() {
   if (!html.classList.contains('raum')) return; await document.fonts.ready; if (!passt()) return html.classList.remove('raum');
   try {
     const m = await import('./raum.js');
-    raum = await m.raum($('#raum'), artikel.map((a) => ({ art: a.dataset.art, weit: 'weit' in a.dataset, bild: $('.bild', a), ort: $('.ort', a) })), { zeichen: $('#zeichen'), kopf: $('.marke svg', kopf), heim: (ja) => { if (ja !== weg.heim) { weg.heim = ja; pruefe(); } }, grund: getComputedStyle(html).getPropertyValue('--nacht').trim(), lage: beschriften });
+    raum = await m.raum($('#raum'), artikel.map((a) => ({ art: a.dataset.art, weit: 'weit' in a.dataset, bild: $('.bild', a), ort: $('.ort', a) })), { zeichen: $('#zeichen'), kopf: $('.marke svg', kopf), heim: (ja) => { if (ja !== weg.heim) { weg.heim = ja; pruefe(); } }, grund: getComputedStyle(html).getPropertyValue('--nacht').trim(), lage: beschriften, flaeche: greifen });
     weg.flug = flug; if (sparsam) anhalten(true); lauf(); if (scrollY > 4) raum.sofort(anteil()); requestAnimationFrame(() => requestAnimationFrame(() => { html.classList.add('steht'); if (scrollY < innerHeight * .3) raum.anfangen(); lauf(); })); window.frntRaum = raum;
     $('#raum').addEventListener('webglcontextlost', (e) => { e.preventDefault(); verloren = true; umstellen(false); }); $('#raum').addEventListener('webglcontextrestored', () => { verloren = false; raum.wieder(); });
     zurArbeit(startZiel);

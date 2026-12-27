@@ -10,7 +10,7 @@
 - `tools/konzepte.mjs`: Texte, Reihenfolge und Adressen der fünf Konzeptprojekte
 - `marke/paket/`: Schriften und Zeichen, die der Bau übernimmt
 
-**Adresse der Konzeptprojekte:** Die Umgebungsvariable `KONZEPT_BASIS` (z. B. `https://…`, ohne Ordner) nennt, wo die fünf Showcases liegen. Ohne sie bricht der Produktionsbau ab, und Netlify-Vorschauen zeigen keine Links zu den Projekten. Lokal gilt `KONZEPT_PORT` oder der Port je Projekt.
+**Konzeptprojekte:** Die fünf Showcases liegen fertig gebaut in `site/konzepte/` und erscheinen unter `/konzepte/<name>/`, immer mit noindex. Quelle ist das Repo rogue-works (`projects/frnt-showcases`). Nach Änderungen dort: `node tools/konzepte-holen.mjs`, dann `site/konzepte` committen.
 - `netlify.toml`: Baubefehl und Ordner
 
 **Suche:** Jeder Bau außer dem Produktions-Deploy trägt `X-Robots-Tag: noindex`. `robots.txt` und `sitemap.xml` entstehen beim Bau.
@@ -56,7 +56,7 @@ Netlify löscht Anfragen nicht von selbst. Die in der Datenschutzerklärung gena
 ## Vor dem Livegang
 - [ ] Richtung vom Inhaber bestätigt
 - [ ] Offene Angaben in der Datenschutzerklärung ergänzt, Rechtstexte juristisch geprüft
-- [ ] Die fünf Konzeptprojekte liegen auf ihrer Adresse (noindex), `KONZEPT_BASIS` ist gesetzt, alle fünf Links öffnen
+- [ ] Die fünf Konzeptprojekte öffnen unter `/konzepte/<name>/` und tragen noindex
 - [ ] Netlify-Projekt von frnt-studios.de geprüft (Baubefehl und Ordner kommen aus `netlify.toml`)
 - [ ] Branch-Vorschau geprüft, Testanfrage angekommen
 - [ ] Freigabe, dann Zusammenführen nach `main`

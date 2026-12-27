@@ -5,5 +5,3 @@
   publish = "site/dist"
 [build.environment]
   NODE_VERSION = "22"
-[context.production.environment]
-  KONZEPT_BASIS = "https://konzepte.frnt-studios.de"

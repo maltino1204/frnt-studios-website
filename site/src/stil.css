@@ -90,6 +90,9 @@ html:not(.raum) .buehne{min-height:0}html:not(.raum) .schau{height:min(100svh,10
   .raum .arbeiten article:nth-of-type(2n+3){grid-template-columns:minmax(0,1fr) var(--P)}.raum .arbeiten article:nth-of-type(2n+3) .bild{grid-column:2}.raum .arbeiten article:nth-of-type(2n+3) :is(.ort,.wort){grid-column:1}
   .raum .arbeiten article:nth-of-type(n+2) h3{font-size:clamp(2.25rem,4.8vw,4.75rem);margin-bottom:18px}
 }
+/* Links über den Tafeln im Raum (main.js). In der Liste ist das Bild selbst der Link. */
+.griffe{display:none}.raum.steht .griffe{display:block;position:absolute;inset:0;z-index:2;pointer-events:none}.griffe a{position:absolute;inset:0;pointer-events:auto;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}.griffe a[hidden]{display:none}.gemeint .text{text-decoration-thickness:3px}
+html:not(.raum) .arbeiten article,.werke article{position:relative}html:not(.raum) .arbeiten .text::after,.werke .text::after{content:"";position:absolute;inset:0}.werke [data-halt]{position:relative;z-index:1}@media (hover:hover){html:not(.raum) .arbeiten article:hover .text,.werke article:hover .text{text-decoration-thickness:3px}}
 .stationen{display:none}
 .raum .fussleiste{position:absolute;inset:auto 0 0;padding:10px var(--rand) 14px;display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:0.9375rem}.raum .fussleiste.da{background:var(--nacht);pointer-events:auto}.raum .fussleiste>*{transition:opacity .3s}.raum .fussleiste:not(.da)>*{opacity:0}.raum .fussleiste.start>.halt{opacity:1;pointer-events:auto}
 .halt{display:none}.raum .halt{display:block;margin-left:auto;min-height:44px;color:var(--grau);text-decoration:underline;text-underline-offset:4px}

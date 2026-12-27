@@ -14,7 +14,7 @@ const LIEGT = WAND_Z + R; // Mitte der Kugel, wenn sie auf der Fläche rollt
 const LAENGE = (n) => n + ERST, stelle = (w) => (w < ERST ? w * 2 / ERST : w + 2 - ERST); // Scrollweg in Haltepunkte
 const luft = () => new Promise((r) => setTimeout(r)); // zwischen den Aufbauschritten kommt der Browser zum Zug
 
-export async function raum(leinwand, arbeiten, { zeichen, kopf, lage, heim, grund } = {}) {
+export async function raum(leinwand, arbeiten, { zeichen, kopf, lage, flaeche, heim, grund } = {}) {
   const G = new WebGLRenderer({ canvas: leinwand, antialias: true, powerPreference: 'high-performance' });
   G.outputColorSpace = SRGBColorSpace; G.toneMapping = NoToneMapping; G.shadowMap.enabled = true; G.shadowMap.type = PCFShadowMap; G.shadowMap.autoUpdate = false; await luft();
   const szene = new Scene(), kam = new PerspectiveCamera(24, 1, 100, 6000); szene.background = new Color(grund);
@@ -93,7 +93,7 @@ export async function raum(leinwand, arbeiten, { zeichen, kopf, lage, heim, grun
       // Film formatfüllend auf der Vorderseite: Breite zählt, unten fällt weg, was nicht passt
       const geo = new PlaneGeometry(w - .8, h - .8), uv = geo.attributes.uv, V = MASSE[weit && art2 === 'm' ? 'wm' : art2], T2 = w / h, bu = Math.min(1, T2 / V), bv = Math.min(1, V / T2); for (let n = 0; n < 4; n++) uv.setXY(n, (1 - bu) / 2 + uv.getX(n) * bu, weit ? (1 - bv) / 2 + uv.getY(n) * bv : 1 - bv + uv.getY(n) * bv);
       const o = schirm(i, art2), f = new Mesh(geo, o.stoff); f.position.z = .8; const sch = new Mesh(new PlaneGeometry(w, h), schatten); sch.position.z = 1; sch.receiveShadow = true; gruppe.add(f, sch); szene.add(gruppe);
-      tafeln.push({ gruppe, schirm: o, w, h, oben: q.y, anker: [bx, by], bei: aufBild(bx, by, LIEGT) });
+      tafeln.push({ gruppe, schirm: o, w, h, oben: q.y, heb: 0, anker: [bx, by], bei: aufBild(bx, by, LIEGT) });
       // Weg: neben der Tafel vorbei an den Platz neben ihrem Namen
       const L = s.o[0] - w / 2, Re = s.o[0] + w / 2, O = s.o[1] + h / 2, U = s.o[1] - h / 2, frei = R + 9, spur = bx > L - R && bx < Re + R ? (bx > s.o[0] ? Re + frei : L - frei) : bx; wege.push([[spur, O + frei], ...(spur === bx ? [] : [[spur, U - frei]]), [bx, by]]);
     });
@@ -117,7 +117,7 @@ export async function raum(leinwand, arbeiten, { zeichen, kopf, lage, heim, grun
   }
 
   /* s: 0 Einstieg, ab 2 die Arbeiten. Die Kugel fährt voraus, die Kamera folgt. */
-  let alt = -1;
+  let alt = -1, gehoben = -1; const HUB = 16; // unter dem Zeiger hebt sich die Tafel ein Stück
   function stellen(t) {
     if (t !== alt) { alt = t; G.shadowMap.needsUpdate = true; } // steht alles, ändert sich nur der Film
     const n = arbeiten.length, s = stelle(klemm(t) * LAENGE(n)); let i, uk, ub, u = 0, gang = 0;
@@ -155,8 +155,10 @@ export async function raum(leinwand, arbeiten, { zeichen, kopf, lage, heim, grun
     // Schräg gesehen zeichnet jede Kamera Kugeln oval. Sie wird quer dazu so viel schmaler, dass sie im Bild rund steht.
     v.copy(ball.position).applyMatrix4(kam.matrixWorldInverse); const q2 = Math.min(.5, (v.x * v.x + v.y * v.y) / (v.z * v.z)); ball.rotation.z = Math.atan2(v.y, v.x); ball.scale.set(gr * Math.sqrt(1 - q2), gr, gr);
     const mitte = aufFlaeche(B / 2, H / 2, WAND_Z), raster = sonne.shadow.camera.right / 1024; sonne.target.position.set(Math.round(mitte[0] / raster) * raster, Math.round(mitte[1] / raster) * raster, 0); sonne.position.set(...LICHT).add(sonne.target.position); wand.position.x = mitte[0]; wand.position.y = mitte[1];
-    block.visible = s < 2; if (tafeln[0]) tafeln[0].gruppe.position.z = (WAND_Z + 1) * (1 - weich(klemm((s - 1.05) / .6))); tafeln.forEach((q, k) => { const e = s - 2 - k, f = Math.abs(e); q.gruppe.visible = f < 1.6; if (f < 1.7) q.schirm.lade(); const [px, py] = aufBild(...q.anker, LIEGT); lage?.(k, px - q.bei[0], py - q.bei[1], e < 0 ? klemm((e + .32) / .16) : k === n - 1 ? 1 : klemm(1 - (e - .04) / .1)); }); // weg, bevor die Kugel losrollt; der letzte Text bleibt stehen
+    block.visible = s < 2; if (tafeln[0]) tafeln[0].gruppe.position.z = (WAND_Z + 1) * (1 - weich(klemm((s - 1.05) / .6))); tafeln.forEach((q, k) => { q.gruppe.position.z = (k ? 0 : q.gruppe.position.z) + q.heb * HUB; }); tafeln.forEach((q, k) => { const e = s - 2 - k, f = Math.abs(e); q.gruppe.visible = f < 1.6; if (f < 1.7) q.schirm.lade(); const [px, py] = aufBild(...q.anker, LIEGT); flaeche?.(k, q.gruppe.visible && s > .35 ? ecken(q) : null); lage?.(k, px - q.bei[0], py - q.bei[1], e < 0 ? klemm((e + .32) / .16) : k === n - 1 ? 1 : klemm(1 - (e - .04) / .1)); }); // weg, bevor die Kugel losrollt; der letzte Text bleibt stehen
   }
+  // Anwählbar ist genau, was man von der Vorderseite sieht: ihre vier Ecken im Bild
+  const ecken = (q) => { const { x, y, z } = q.gruppe.position, e = [[-1, 1], [1, 1], [1, -1], [-1, -1]].map(([a, b]) => aufBild(x + a * q.w / 2, y + b * q.h / 2, z + .8)), xs = e.map((n) => n[0]), ys = e.map((n) => n[1]); return Math.max(...xs) > 0 && Math.min(...xs) < B && Math.max(...ys) > 0 && Math.min(...ys) < H ? e : null; };
   const filme = () => { const s = stelle(klemm(p) * LAENGE(arbeiten.length)); wellt = bewegt && sichtbar && !pause && schaerfe > .6 && s < GLATT; tafeln.forEach((q, k) => q.schirm.spiele(bewegt && sichtbar && !pause && Math.abs(s - 2 - k) < .85)); };
   let zuletzt = 0, schaerfe = 1, ruht = false, ruhe = 0; const PR = () => Math.max(1, Math.min(devicePixelRatio || 1, 2) * (ruht && schaerfe > .6 ? 1 : schaerfe));
   const ruhen = (an) => { clearTimeout(ruhe); ruhe = 0; if (an === ruht) return; const a = PR(); ruht = an; if (PR() !== a) { G.setPixelRatio(PR()); G.setSize(B, H, false); wach(); } }; // im Stand volle Schärfe
@@ -168,8 +170,9 @@ export async function raum(leinwand, arbeiten, { zeichen, kopf, lage, heim, grun
     p += (ziel - p) * (1 - Math.exp(-dt / 80)); if (!zeigt && t0) { const a = (jetzt - t0) / 4600; wippt = a < 1; const h = wippt ? Math.sin(Math.PI * a) ** 2 : 0; zx = -.3 * h; zy = .1 * h; }
     const z = 1 - Math.exp(-dt / 320); mx += (zx - mx) * z; my += (zy - my) * z; if (Math.abs(ziel - p) > 4e-4) ruhen(false); else if (!ruht && !ruhe) ruhe = setTimeout(() => ruhen(true), 160);
     if (hand.an) { const [hx, hy] = aufFlaeche(hand.px * B, hand.py * H, WAND_Z), g = 1 - Math.exp(-dt / 260); hand[0] += (hx - hand[0]) * g; hand[1] += (hy - hand[1]) * g; }
+    let hebt = false; tafeln.forEach((q, k) => { const z2 = k === gehoben ? 1 : 0, d = z2 - q.heb; if (!d) return; q.heb = Math.abs(d) < .004 ? z2 : q.heb + d * (1 - Math.exp(-dt / 90)); hebt = true; G.shadowMap.needsUpdate = true; });
     stellen(p); filme(); G.render(szene, kam);
-    if (!wellt && !wippt && Math.abs(ziel - p) < 1e-4 && Math.abs(zx - mx) + Math.abs(zy - my) < 1e-3) { laeuft = false; zuletzt = 0; p = ziel; return; } requestAnimationFrame(bild);
+    if (!wellt && !wippt && !hebt && Math.abs(ziel - p) < 1e-4 && Math.abs(zx - mx) + Math.abs(zy - my) < 1e-3) { laeuft = false; zuletzt = 0; p = ziel; return; } requestAnimationFrame(bild);
   }
   const wach = () => { if (!laeuft) { laeuft = true; requestAnimationFrame(bild); } };
   function mass() { const r = leinwand.getBoundingClientRect(); if (!r.width || (r.width === B && r.height === H)) return; B = r.width; H = r.height; klein = B / H < .85; G.setPixelRatio(PR()); G.setSize(B, H, false); bauen(); }
@@ -181,7 +184,7 @@ export async function raum(leinwand, arbeiten, { zeichen, kopf, lage, heim, grun
   await dauer(1); ms = await dauer(3); if (ms > 22) { schaerfe = ms > 38 ? .55 : .75; G.setPixelRatio(PR()); G.setSize(B, H, false); G.render(szene, kam); }
   sichtbar = true; new ResizeObserver(mass).observe(leinwand); wach();
   return {
-    stelle: (t) => stelle(klemm(t) * LAENGE(arbeiten.length)), anteil: (s) => (s < 2 ? s * ERST / 2 : s - 2 + ERST) / LAENGE(arbeiten.length), ms: () => ms, wieder() { bauen(); }, neu() { bauen(); }, fahre(t) { ziel = t; if (!sichtbar && p !== t) { p = t; stellen(p); } else wach(); }, sofort(t) { ziel = p = t; wach(); }, anfangen() { t0 = performance.now(); wach(); },
+    stelle: (t) => stelle(klemm(t) * LAENGE(arbeiten.length)), anteil: (s) => (s < 2 ? s * ERST / 2 : s - 2 + ERST) / LAENGE(arbeiten.length), ms: () => ms, wieder() { bauen(); }, neu() { bauen(); }, fahre(t) { ziel = t; if (!sichtbar && p !== t) { p = t; stellen(p); } else wach(); }, sofort(t) { ziel = p = t; wach(); }, heb(i) { if (i !== gehoben) { gehoben = i; wach(); } }, anfangen() { t0 = performance.now(); wach(); },
     async messen(n = 8, ohne = false) { if (ohne) { relief.visible = false; wand.visible = true; } const d = await dauer(n, ohne); if (ohne) { relief.visible = true; wand.visible = false; wach(); } return d; } /* ohne: zum Vergleich ohne Bühne, nur im Einstieg */, zeiger(x, y) { zeigt = true; hand.an = x !== null; if (hand.an) { hand.px = x; hand.py = y; } zx = x === null ? 0 : (x - .5) * 1.25 - RUHE[0]; zy = y === null ? 0 : -(y - .5) * .9 - RUHE[1]; wach(); },
     zeige(an) { sichtbar = an; if (!an && p !== ziel) { p = ziel; stellen(p); } filme(); if (an) wach(); } /* außer Sicht zu Ende führen, sonst bleibt das Kopfzeichen halb offen */, bewege(an) { bewegt = an; filme(); wach(); }, pause(ja) { if (ja !== pause) { pause = ja; filme(); wach(); } },
   };
