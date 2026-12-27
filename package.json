@@ -1,0 +1,28 @@
+{
+  "name": "frnt-studios-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "konzepte": "node konzepte/server.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/anybody": "^5.3.1",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/familjen-grotesk": "^5.3.1",
+    "@fontsource-variable/funnel-display": "^5.3.1",
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource-variable/hubot-sans": "^5.3.1",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/mona-sans": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource-variable/onest": "^5.3.2",
+    "@fontsource-variable/roboto-flex": "^5.3.2",
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "@fontsource-variable/sofia-sans-extra-condensed": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "gsap": "^3.15.1",
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6",
+    "three": "^0.188.0"
+  }
+}

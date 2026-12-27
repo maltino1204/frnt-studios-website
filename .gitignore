@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+!.env.example
+shots/
+site/dist/
+site/dist-neu/
+site/dist-alt/
+marke/paket/vorlagen/daten/*.lokal.json
+marke/paket/vorlagen/ausgabe-lokal/
