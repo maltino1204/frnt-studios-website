@@ -1,0 +1,4 @@
+FRNT Display Bold ist eine bearbeitete Fassung von Special Gothic (Alistair McCready, The Special Gothic Project Authors, 2023), SIL Open Font License 1.1, ohne reservierten Schriftnamen.
+Geändert: O, o, Q, 0 samt davon abgeleiteten Akzentzeichen; Unterschneidung am Leerzeichen entfernt; Name.
+Nicht angepasst: Ø, ø, Œ, œ. Auch die geänderte Fassung steht unter der OFL und darf nicht einzeln verkauft werden.
+Neu bauen: marke/entwurf/zeichen/quelle/schrift_bauen.py

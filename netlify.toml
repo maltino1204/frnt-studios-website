@@ -1,0 +1,7 @@
+# Startet erst, wenn dieser Branch veröffentlicht wird. Vorschauen tragen noindex (tools/bau.mjs schreibt _headers).
+[build]
+  base = "/" # im Netlify-Projekt steht noch frnt-live
+  command = "node tools/bau.mjs"
+  publish = "site/dist"
+[build.environment]
+  NODE_VERSION = "22"
